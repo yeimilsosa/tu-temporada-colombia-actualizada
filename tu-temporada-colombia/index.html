@@ -47,6 +47,7 @@
     <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6.5v11M15 6.5v11"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6.2v11.6L18 12Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11h-11Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
     <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="m4 16 4.5-4.5 4 4 2.5-2.5L20 18"/><circle cx="15.5" cy="9.5" r="1.3"/></symbol>
   </svg>
 
@@ -65,6 +66,7 @@
         <a class="nav__link nav__desktop" data-wa href="#" target="_blank" rel="noopener">Contacto</a>
         <button class="nav__link nav__icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar tema"><svg class="icon" aria-hidden="true"><use href="#i-theme"/></svg></button>
         <a class="nav__link" href="#favoritos" data-nav="favoritos" aria-label="Guardados"><svg class="icon"><use href="#i-heart"/></svg><span class="nav__count" data-saved-count></span></a>
+        <a class="nav__link" href="#carrito" data-nav="carrito" aria-label="Carrito"><svg class="icon"><use href="#i-bag"/></svg><span class="nav__count" data-cart-count></span></a>
         <button class="nav__link nav__icon-btn nav__menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle aria-label="Abrir menú"><svg class="icon"><use href="#i-menu"/></svg></button>
       </nav>
     </div>
@@ -77,6 +79,7 @@
     <ul class="mobile-menu__list">
       <li><a href="#catalogo">Tienda</a></li>
       <li><a href="#favoritos">Guardados</a></li>
+      <li><a href="#carrito">Carrito <span data-cart-count></span></a></li>
     </ul>
     <p class="mobile-menu__label">Categorías</p>
     <div class="mobile-menu__cats" data-mobile-cats></div>
@@ -99,6 +102,7 @@
           <ul class="site-footer__list">
             <li><a href="#catalogo">Todos los productos</a></li>
             <li><a href="#favoritos">Guardados</a></li>
+      <li><a href="#carrito">Carrito <span data-cart-count></span></a></li>
           </ul>
         </div>
         <div>

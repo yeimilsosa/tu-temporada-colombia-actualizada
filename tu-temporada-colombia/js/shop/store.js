@@ -3,10 +3,10 @@
  * ("fav" para guardados, "rec" para vistos recientemente, "gm" para el modo de galería),
  * así nadie pierde lo que ya tenía guardado.
  *
- * Preparado para el futuro: el carrito se agregará como otra clave aquí (FEATURES.cart),
- * hoy desactivado y sin interfaz.
+ * El carrito va en la clave "cart": [{ i, v, q }] = posición del producto, variante (-1 si el
+ * producto no tiene o aún no se eligió) y cantidad.
  */
-export const FEATURES = Object.freeze({ cart: false });
+export const FEATURES = Object.freeze({ cart: true });
 
 const read = (k, d) => {
   try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; }
@@ -36,9 +36,18 @@ function migrate(list, from) {
 const fromVersion = read("cv", 1);
 const savedList = migrate(read("fav", []), fromVersion);
 const recentList = migrate(read("rec", []), fromVersion);
+/** Líneas del carrito: misma corrección de posiciones que Guardados (las de productos retirados se quitan). */
+function migrateCart(lines, from) {
+  return (Array.isArray(lines) ? lines : [])
+    .filter((l) => l && Number.isInteger(l.i) && Number.isInteger(l.q) && l.q > 0)
+    .map((l) => ({ i: migrate([l.i], from)[0], v: Number.isInteger(l.v) ? l.v : -1, q: Math.min(99, l.q) }))
+    .filter((l) => l.i !== undefined);
+}
+const cartList = migrateCart(read("cart", []), fromVersion);
 if (fromVersion !== CATALOG_VERSION) {
   write("fav", savedList);
   write("rec", recentList);
+  write("cart", cartList);
   write("cv", CATALOG_VERSION);
 }
 
@@ -46,6 +55,7 @@ const listeners = new Set();
 export const state = {
   saved: savedList,
   recent: recentList,
+  cart: cartList,
   galleryMode: read("gm", "c"),
   galleryCols: read("gc", 3),
   filters: { q: "", cat: "", min: "", max: "", sort: "" },
@@ -73,3 +83,36 @@ export function setGalleryCols(n) {
   state.galleryCols = n;
   write("gc", n);
 }
+
+/* ---------- Carrito ---------- */
+const MAXQ = 99;
+const saveCart = () => { write("cart", state.cart); emit(); };
+const findLine = (i, v) => state.cart.findIndex((l) => l.i === i && l.v === v);
+export const cartCount = () => state.cart.reduce((n, l) => n + l.q, 0);
+/** Agrega q unidades (si el producto y la variante ya están, suma). Devuelve la cantidad final. */
+export function addToCart(i, v = -1, q = 1) {
+  const k = findLine(i, v);
+  if (k >= 0) state.cart[k].q = Math.min(MAXQ, state.cart[k].q + q);
+  else state.cart.push({ i, v, q: Math.min(MAXQ, q) });
+  saveCart();
+  return state.cart[k >= 0 ? k : state.cart.length - 1].q;
+}
+export function setCartQty(k, q) {
+  if (!state.cart[k]) return;
+  if (q <= 0) state.cart.splice(k, 1);
+  else state.cart[k].q = Math.min(MAXQ, q);
+  saveCart();
+}
+/** Cambia la variante de una línea; si ya existía esa variante, las une. */
+export function setCartVariant(k, v) {
+  const line = state.cart[k];
+  if (!line || line.v === v) return;
+  const other = findLine(line.i, v);
+  if (other >= 0) { state.cart[other].q = Math.min(MAXQ, state.cart[other].q + line.q); state.cart.splice(k, 1); }
+  else line.v = v;
+  saveCart();
+}
+export function removeFromCart(k) { state.cart.splice(k, 1); saveCart(); }
+export function clearCart() { state.cart = []; saveCart(); }
+/** Reemplaza todas las líneas (cuando el formulario de pedido edita el carrito). */
+export function replaceCart(lines) { state.cart = lines.map((l) => ({ i: l.i, v: l.v, q: l.q })); saveCart(); }

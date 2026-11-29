@@ -15,7 +15,7 @@
  * un filtro y no hace falta volver a conectarlo.
  */
 import { SHOWCASES } from "../data/showcases.js";
-import { PRODUCTS, esc, formatCOP, label, waLink, small, productImages, isStudio } from "./catalog.js";
+import { PRODUCTS, esc, formatCOP, label, small, productImages, isStudio } from "./catalog.js";
 import { isSaved } from "./store.js";
 import { prefersReducedMotion } from "../core/env.js";
 
@@ -35,8 +35,6 @@ function item(i, k, n, featured, badge) {
   const p = PRODUCTS[i];
   const src = productImages(p)[0];
   const name = esc(p.n);
-  const ref = p.id ? ` (Ref. ${p.id})` : "";
-  const wa = waLink(`Hola, me interesa: ${p.n}${p.pr ? " - " + p.pr : ""}${ref}${p.p != null ? " - " + formatCOP(p.p) : ""}`);
   const img = src
     ? `<img src="${small(src)}" alt="${name}" ${k > 2 ? 'loading="lazy" ' : ""}decoding="async" draggable="false"${isStudio(src) ? ' class="is-studio"' : ""}>`
     : `<span class="card__placeholder">${icon("image")}Imagen no disponible</span>`;
@@ -50,8 +48,8 @@ function item(i, k, n, featured, badge) {
       <h3 class="sc-card__name"><a href="#producto-${i}">${name}</a></h3>
       <p class="sc-card__price${p.p == null ? " price--ask" : ""}">${formatCOP(p.p)}${p.o > p.p ? `<s>${formatCOP(p.o)}</s>` : ""}</p>
       <div class="sc-card__actions">
-        <a class="btn btn--solid" href="${wa}" target="_blank" rel="noopener">${icon("chat")}<span>${featured ? "Comprar por WhatsApp" : "Comprar"}</span></a>
-        ${featured ? `<a class="btn btn--ghost" href="#producto-${i}">Ver detalle</a>` : ""}
+        <button class="btn btn--solid" type="button" data-order="${i}" aria-label="Solicitar pedido por WhatsApp: ${name}">${icon("chat")}<span>${featured ? "Solicitar pedido por WhatsApp" : "Solicitar pedido"}</span></button>
+        <button class="btn btn--ghost sc-card__cart" type="button" data-add-cart="${i}" aria-label="Agregar al carrito: ${name}">${icon("bag")}${featured ? "<span>Agregar al carrito</span>" : ""}</button>
       </div>
     </div>
   </article>`;

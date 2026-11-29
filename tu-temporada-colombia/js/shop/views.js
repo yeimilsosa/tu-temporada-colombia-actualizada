@@ -132,12 +132,23 @@ export function detail(i, d) {
           <p class="pdp__label"><span>Características</span></p>
           <ul class="features">${feats}</ul>
         </div>
-        <div class="pdp__actions">
-          <a class="btn btn--solid" data-wa-product target="_blank" rel="noopener" href="${waLink(waMessage(p, v))}">${icon("chat")}Consultar por WhatsApp</a>
-          <button class="btn btn--ghost" type="button" data-save="${i}" aria-pressed="${sv}" aria-label="${sv ? "Quitar de guardados" : "Guardar producto"}">${icon("heart")}</button>
-          <button class="btn btn--ghost" type="button" data-share aria-label="Compartir producto">${icon("share")}</button>
+        <div class="pdp__buy">
+          <div class="pdp__qty">
+            <span class="pdp__label"><span>Cantidad</span></span>
+            <div class="qty" role="group" aria-label="Cantidad">
+              <button type="button" class="qty__btn" data-pdp-step="-1" aria-label="Quitar una unidad">−</button>
+              <input class="qty__input" type="number" inputmode="numeric" min="1" max="99" value="1" data-pdp-qty aria-label="Cantidad">
+              <button type="button" class="qty__btn" data-pdp-step="1" aria-label="Agregar una unidad">+</button>
+            </div>
+          </div>
+          <button class="btn btn--wa" type="button" data-pdp-order>${icon("chat")}Solicitar pedido por WhatsApp</button>
+          <div class="pdp__actions">
+            <button class="btn btn--ghost" type="button" data-pdp-cart>${icon("bag")}Agregar al carrito</button>
+            <button class="btn btn--ghost btn--icon" type="button" data-save="${i}" aria-pressed="${sv}" aria-label="${sv ? "Quitar de guardados" : "Guardar producto"}">${icon("heart")}</button>
+            <button class="btn btn--ghost btn--icon" type="button" data-share aria-label="Compartir producto">${icon("share")}</button>
+          </div>
         </div>
-        <p class="pdp__note">Envíos a toda Colombia. Confirmamos disponibilidad, costo y tiempo de entrega por WhatsApp.</p>
+        <p class="pdp__note">Envíos a toda Colombia. ¿Tienes dudas antes de pedir? <a data-wa-product target="_blank" rel="noopener" href="${waLink(waMessage(p, v))}">Consultar por WhatsApp</a>.</p>
       </div>
     </div>
   </div>

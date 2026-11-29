@@ -1,10 +1,11 @@
 /**
  * Punto de entrada: enrutador por hash y marketplace.
  * Rutas: (vacío) portada con el marketplace · #catalogo y #cat-N marketplace filtrado ·
- * #producto-N detalle · #favoritos guardados. #carrito y #colecciones redirigen al catálogo.
+ * #producto-N detalle · #favoritos guardados · #carrito carrito. #colecciones redirige al catálogo.
  */
 import { PRODUCTS, CATEGORIES, esc, waLink, activeCategories, seo } from "./shop/catalog.js";
-import { state, toggleSaved, pushRecent, onChange } from "./shop/store.js";
+import { state, toggleSaved, pushRecent, onChange, addToCart, cartCount } from "./shop/store.js";
+import { cartView, openOrder, initOrder, closeOrder } from "./shop/order.js";
 import * as V from "./shop/views.js";
 import { mountGallery } from "./shop/gallery.js";
 import { observe, enterView, swap } from "./shop/motion.js";
@@ -104,6 +105,26 @@ function updateSavedCount() {
 onChange(updateSavedCount);
 updateSavedCount();
 
+/* ---------- Carrito ---------- */
+function updateCart() {
+  const n = cartCount();
+  $$("[data-cart-count]").forEach((el) => (el.textContent = n || ""));
+  if (view === "cart") {
+    const y = window.scrollY;
+    app.innerHTML = cartView();
+    window.scrollTo(0, y);
+  }
+}
+onChange(updateCart);
+initOrder({ onCartChange: updateCart });
+
+/** Agrega al carrito y avisa; si el producto tiene opciones sin elegir, se eligen en el carrito. */
+function addAndTell(i, v, q) {
+  addToCart(i, v, q);
+  const p = PRODUCTS[i];
+  toast(p.v && p.v.length && !(v >= 0) ? "Agregado al carrito · elige la opción en el carrito" : `Agregado al carrito (${cartCount()})`);
+}
+
 function toast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add("is-on");
@@ -130,6 +151,18 @@ document.addEventListener("click", (e) => {
     if (!on && view === "saved") removeSavedCard(save.closest("[data-card]"));
     return;
   }
+  const ord = e.target.closest("[data-order]");
+  if (ord) {
+    e.preventDefault();
+    openOrder([{ i: +ord.dataset.order, v: -1, q: 1 }]);
+    return;
+  }
+  const add = e.target.closest("[data-add-cart]");
+  if (add) {
+    e.preventDefault();
+    addAndTell(+add.dataset.addCart, -1, 1);
+    return;
+  }
   const home = e.target.closest("[data-home]");
   if (home) {
     e.preventDefault();
@@ -142,6 +175,7 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
+  if (document.body.classList.contains("has-order")) return; // el formulario se cierra solo
   if (menu.classList.contains("is-open")) setMenu(false);
   setCatPanel(false);
   closePrice();
@@ -193,7 +227,7 @@ function parse() {
   if (h === "catalogo" || h === "colecciones") return { name: "market", cat: "", land: true };
   if (h.startsWith("cat-")) return { name: "market", cat: (CATEGORIES[+h.slice(4)] || [""])[0], land: true };
   if (h === "favoritos") return { name: "saved" };
-  if (h === "carrito") return { name: "redirect", to: "catalogo" }; // el carrito no está disponible por ahora
+  if (h === "carrito") return { name: "cart" };
   return { name: "market", cat: null };
 }
 
@@ -227,17 +261,22 @@ function route(opts = {}) {
     if (opts.land || r.land || (prev && prev !== "market")) landOnMarket(false);
   } else {
     detachPromo();
+    closeOrder();
     if (view === "saved") {
       document.title = "Guardados · Tu Temporada Colombia";
       seo(null);
       app.innerHTML = V.saved();
+    } else if (view === "cart") {
+      document.title = "Carrito · Tu Temporada Colombia";
+      seo(null);
+      app.innerHTML = cartView();
     } else renderDetail(r.i);
     syncChrome();
     window.scrollTo(0, 0);
     enterView(app);
     observe(app);
   }
-  $$("[data-nav]").forEach((a) => (a.dataset.nav === "favoritos" && view === "saved" ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  $$("[data-nav]").forEach((a) => ((a.dataset.nav === "favoritos" && view === "saved") || (a.dataset.nav === "carrito" && view === "cart") ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
 }
 
 /* ---------- Marketplace ---------- */
@@ -324,6 +363,12 @@ let detailCtx = null;
 function onDetailClick(e) {
   if (!detailCtx) return;
   const { p, gal } = detailCtx;
+  const qtyInput = $("[data-pdp-qty]", app);
+  const qty = () => Math.max(1, Math.min(99, parseInt(qtyInput.value, 10) || 1));
+  const step = e.target.closest("[data-pdp-step]");
+  if (step) { qtyInput.value = Math.max(1, Math.min(99, qty() + +step.dataset.pdpStep)); return; }
+  if (e.target.closest("[data-pdp-order]")) { openOrder([{ i: detailCtx.i, v: detailCtx.v, q: qty() }]); return; }
+  if (e.target.closest("[data-pdp-cart]")) { addAndTell(detailCtx.i, detailCtx.v, qty()); return; }
   const vb = e.target.closest("[data-variant]");
   if (vb) {
     gal.showVariant(+vb.dataset.variant);
@@ -354,9 +399,10 @@ function renderDetail(i) {
     if (ref) ref.textContent = (v && v.id) || p.id || "";
     const wa = $("[data-wa-product]", app);
     if (wa) wa.href = waLink(V.waMessage(p, v));
+    if (detailCtx) detailCtx.v = vi;
   }
+  detailCtx = { p, gal, i, v: d.v };
   syncVariant(d.v);
-  detailCtx = { p, gal };
 }
 
 /* ---------- Arranque ---------- */

@@ -72,7 +72,7 @@ export const STUDIO = {
   "Encendedor Electrónico": { main: "encendedor-electronico" },
   "Pistola Eléctrica de Chorro": { main: "pistola-electrica-de-chorro" },
   "Aceite de Magnesio": { main: "aceite-de-magnesio" },
-  "Organizador de Baúl para Carro Plegable": { main: "organizador-de-baul-para-carro-plegable" },
+  "Organizador de Baúl para Carro Plegable": { main: "organizador-de-baul-para-carro-plegable-collage", extra: ["organizador-de-baul-para-carro-plegable"] },
   "Vinagre de Manzana en Gomitas": { main: "vinagre-de-manzana-en-gomitas" },
   "Cargador Inalámbrico 3 en 1": { main: "cargador-inalambrico-3-en-1", all: true },
   "Ventilador Portátil de Cuello": { main: "ventilador-portatil-de-cuello", extra: ["ventilador-portatil-de-cuello-caja"] },

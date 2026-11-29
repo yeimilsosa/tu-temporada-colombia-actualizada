@@ -41,6 +41,10 @@ export function card(p, i) {
       <p class="card__cat">${esc(label(p.c))}</p>
       ${price(p)}
     </a>
+    <div class="card__actions">
+      <button class="btn btn--wa card__order" type="button" data-order="${i}" aria-label="Solicitar pedido por WhatsApp: ${name}">${icon("chat")}<span>Solicitar pedido</span></button>
+      <button class="btn btn--ghost card__cart" type="button" data-add-cart="${i}" aria-label="Agregar al carrito: ${name}">${icon("bag")}</button>
+    </div>
     <div class="card__over">
       <button class="card__fav" type="button" data-save="${i}" data-name="${name}" aria-pressed="${on}" aria-label="${on ? "Quitar de guardados" : "Guardar"}: ${name}">${icon("heart")}</button>
       ${nav}
