@@ -1,11 +1,13 @@
 /**
  * Punto de entrada: enrutador por hash y marketplace.
  * Rutas: (vacío) portada con el marketplace · #catalogo y #cat-N marketplace filtrado ·
- * #producto-N detalle · #favoritos guardados · #carrito carrito. #colecciones redirige al catálogo.
+ * #producto-N detalle · #ref-<código> detalle por código (enlace para compartir) · #favoritos guardados
+ * · #carrito carrito. #colecciones redirige al catálogo.
  */
 import { PRODUCTS, CATEGORIES, esc, waLink, activeCategories, seo } from "./shop/catalog.js";
 import { state, toggleSaved, pushRecent, onChange, addToCart, cartCount } from "./shop/store.js";
 import { cartView, openOrder, initOrder, closeOrder } from "./shop/order.js";
+import { initShare, closeShare, findBySlug } from "./shop/share.js";
 import * as V from "./shop/views.js";
 import { mountGallery } from "./shop/gallery.js";
 import { observe, enterView, swap } from "./shop/motion.js";
@@ -117,6 +119,7 @@ function updateCart() {
 }
 onChange(updateCart);
 initOrder({ onCartChange: updateCart });
+initShare({ toast });
 
 /** Agrega al carrito y avisa; si el producto tiene opciones sin elegir, se eligen en el carrito. */
 function addAndTell(i, v, q) {
@@ -175,7 +178,7 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
-  if (document.body.classList.contains("has-order")) return; // el formulario se cierra solo
+  if (document.body.classList.contains("has-order") || document.body.classList.contains("has-share")) return; // se cierran solos
   if (menu.classList.contains("is-open")) setMenu(false);
   setCatPanel(false);
   closePrice();
@@ -224,6 +227,13 @@ function revealBar() {
 function parse() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith("producto-")) return { name: "detail", i: +h.slice(9) };
+  if (h.startsWith("ref-")) {
+    // Enlace compartido: se busca el producto por su código y se deja la ruta normal de la ficha.
+    const i = findBySlug(h.slice(4));
+    if (i < 0) return { name: "redirect", to: "catalogo" };
+    history.replaceState(null, "", `#producto-${i}`);
+    return { name: "detail", i };
+  }
   if (h === "catalogo" || h === "colecciones") return { name: "market", cat: "", land: true };
   if (h.startsWith("cat-")) return { name: "market", cat: (CATEGORIES[+h.slice(4)] || [""])[0], land: true };
   if (h === "favoritos") return { name: "saved" };
@@ -262,6 +272,7 @@ function route(opts = {}) {
   } else {
     detachPromo();
     closeOrder();
+    closeShare();
     if (view === "saved") {
       document.title = "Guardados · Tu Temporada Colombia";
       seo(null);
@@ -373,11 +384,6 @@ function onDetailClick(e) {
   if (vb) {
     gal.showVariant(+vb.dataset.variant);
     if (window.innerWidth <= 760) $("[data-gallery]", app).scrollIntoView({ behavior: smoothScroll(), block: "start" });
-  }
-  if (e.target.closest("[data-share]")) {
-    const url = location.href;
-    if (navigator.share) navigator.share({ title: p.n, url }).catch(() => {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast("Enlace copiado"), () => toast("No se pudo copiar el enlace"));
   }
 }
 

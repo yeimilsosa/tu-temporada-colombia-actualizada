@@ -143,10 +143,10 @@ export function detail(i, d) {
           </div>
           <button class="btn btn--wa" type="button" data-pdp-order>${icon("chat")}Solicitar pedido por WhatsApp</button>
           <div class="pdp__actions">
-            <button class="btn btn--ghost" type="button" data-pdp-cart>${icon("bag")}Agregar al carrito</button>
+            <button class="btn btn--ghost" type="button" data-pdp-cart>${icon("cart")}Agregar al carrito</button>
             <button class="btn btn--ghost btn--icon" type="button" data-save="${i}" aria-pressed="${sv}" aria-label="${sv ? "Quitar de guardados" : "Guardar producto"}">${icon("heart")}</button>
-            <button class="btn btn--ghost btn--icon" type="button" data-share aria-label="Compartir producto">${icon("share")}</button>
           </div>
+          <button class="btn btn--ghost btn--block pdp__share" type="button" data-share-product="${i}">${icon("share")}Compartir producto</button>
         </div>
         <p class="pdp__note">Envíos a toda Colombia. ¿Tienes dudas antes de pedir? <a data-wa-product target="_blank" rel="noopener" href="${waLink(waMessage(p, v))}">Consultar por WhatsApp</a>.</p>
       </div>

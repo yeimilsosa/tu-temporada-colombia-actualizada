@@ -38,5 +38,52 @@ html = html.replace(/<link rel="stylesheet" href="css\/base.css">\s*<link rel="s
 html = html.replace('<script type="module" src="js/main.js"></script>', () => '<script src="js/app.js" defer></script>');
 await writeFile(join(out, "index.html"), html);
 
+// Páginas para compartir: /p/<código>/ (una por producto). Llevan la foto, el nombre y el precio para la
+// vista previa de WhatsApp, Facebook, etc., y llevan al cliente a la ficha del producto (#ref-<código>).
+// La foto de la vista previa necesita la dirección completa: se toma del dominio de producción de Vercel
+// (o de SITE_URL si se define); sin ella, la ruta queda relativa.
+{
+  const { PRODUCTS, productImages, formatCOP, label } = await import("../js/shop/catalog.js");
+  const host = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) || "";
+  const site = host.replace(/\/+$/, "");
+  const at = (path) => (site ? `${site}/${path}` : `../../${path}`);
+  const attr = (t) => String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  let n = 0;
+  for (const p of PRODUCTS) {
+    if (!p.id) continue;
+    const slug = String(p.id).toLowerCase();
+    const shareImg = `assets/img/share/${slug}.jpg`;
+    const img = await stat(join(root, shareImg)).then(() => shareImg, () => productImages(p)[0]);
+    const feats = p.f.filter((x) => !x.startsWith("##")).slice(0, 3).join(", ");
+    const desc = [p.p != null ? formatCOP(p.p) : "", feats, "Envíos a toda Colombia."].filter(Boolean).join(" · ");
+    const title = `${p.n} · Tu Temporada Colombia`;
+    const to = `../../#ref-${encodeURIComponent(slug)}`;
+    const page = `<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${attr(title)}</title>
+<meta name="description" content="${attr(desc)}">
+<meta property="og:site_name" content="Tu Temporada Colombia">
+<meta property="og:type" content="product">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="${attr(p.n)}">
+<meta property="og:description" content="${attr(desc)}">
+${img ? `<meta property="og:image" content="${attr(at(img))}">\n<meta property="og:image:alt" content="${attr(p.n)}">` : ""}
+${site ? `<meta property="og:url" content="${site}/p/${encodeURIComponent(slug)}/">\n<link rel="canonical" href="${site}/p/${encodeURIComponent(slug)}/">` : ""}
+${p.p != null ? `<meta property="product:price:amount" content="${p.p}">\n<meta property="product:price:currency" content="COP">` : ""}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=${to}">
+<script>location.replace(${JSON.stringify(to)})</script>
+</head><body style="font-family:system-ui,sans-serif;padding:40px;text-align:center">
+<p>${attr(p.n)} · ${attr(label(p.c))}</p><p><a href="${to}">Ver el producto en Tu Temporada Colombia</a></p>
+</body></html>
+`;
+    await mkdir(join(out, "p", slug), { recursive: true });
+    await writeFile(join(out, "p", slug, "index.html"), page);
+    n++;
+  }
+  console.log(`Páginas para compartir: ${n} en dist/web/p/ ${site ? `(${site})` : "(sin dominio: rutas relativas)"}`);
+}
+
 const size = async (d) => { let t = 0; for (const f of await readdir(d, { recursive: true, withFileTypes: true })) if (f.isFile()) t += (await stat(join(f.parentPath, f.name))).size; return t; };
 console.log(`Listo: dist/web/ (${((await size(out)) / 1048576).toFixed(1)} MB en archivos; index.html ${((await stat(join(out, "index.html"))).size / 1024).toFixed(0)} KB)`);

@@ -49,8 +49,9 @@ function item(i, k, n, featured, badge) {
       <p class="sc-card__price${p.p == null ? " price--ask" : ""}">${formatCOP(p.p)}${p.o > p.p ? `<s>${formatCOP(p.o)}</s>` : ""}</p>
       <div class="sc-card__actions">
         <button class="btn btn--solid" type="button" data-order="${i}" aria-label="Solicitar pedido por WhatsApp: ${name}">${icon("chat")}<span>${featured ? "Solicitar pedido por WhatsApp" : "Solicitar pedido"}</span></button>
-        <button class="btn btn--ghost sc-card__cart" type="button" data-add-cart="${i}" aria-label="Agregar al carrito: ${name}">${icon("bag")}${featured ? "<span>Agregar al carrito</span>" : ""}</button>
+        <button class="btn btn--ghost sc-card__cart" type="button" data-add-cart="${i}" aria-label="Agregar al carrito: ${name}">${icon("cart")}${featured ? "<span>Agregar al carrito</span>" : ""}</button>
       </div>
+      <button class="card__share sc-card__share" type="button" data-share-product="${i}" aria-label="Compartir producto: ${name}">${icon("share")}<span>Compartir producto</span></button>
     </div>
   </article>`;
 }
