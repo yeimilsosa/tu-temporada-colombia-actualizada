@@ -19,7 +19,7 @@ export const STUDIO = {
   "Nivel Láser 16 Líneas": { main: "nivel-laser-16-lineas-v2" },
   "Guadaña Eléctrica": { main: "guadana-electrica", all: true },
   "Pulidora Inalámbrica 128VT ST10": { main: "pulidora-inalambrica-128vt-st10", all: true },
-  "Polichadora / Lijadora Eléctrica": { main: "polichadora-lijadora-electrica", extra: ["polichadora-lijadora-electrica-esponja", "polichadora-lijadora-electrica-kit", "polichadora-lijadora-electrica-partes"] },
+  "Polichadora / Lijadora Eléctrica": { main: "polichadora-lijadora-electrica-kit", extra: ["polichadora-lijadora-electrica", "polichadora-lijadora-electrica-esponja", "polichadora-lijadora-electrica-partes"] },
   "Hidro Lavadora 2 Baterías Cinta Láser": { main: "hidro-lavadora-2-baterias-cinta-laser", extra: ["hidro-lavadora-2-baterias-cinta-laser-nivel"], all: true },
   "Soldador Inverter 3 en 1": { main: "soldador-inverter-3-en-1" },
   "Maleta Antirrobo Semipermeable Cuerina Alta Calidad": { main: "maleta-antirrobo" },

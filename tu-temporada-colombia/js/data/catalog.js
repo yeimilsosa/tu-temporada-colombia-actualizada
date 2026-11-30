@@ -847,7 +847,7 @@ export const PRODUCTS = [
    "Disponible para compra y cotización"
   ],
   "img": [
-   "assets/img/products/estudio/polichadora-lijadora-electrica.webp"
+   "assets/img/products/estudio/polichadora-lijadora-electrica-kit.webp"
   ],
   "id": "2267130"
  }
