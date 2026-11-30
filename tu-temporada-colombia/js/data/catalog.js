@@ -850,6 +850,29 @@ export const PRODUCTS = [
    "assets/img/products/estudio/polichadora-lijadora-electrica-kit.webp"
   ],
   "id": "2267130"
+ },
+
+ {
+  "n": "Teclado Gamer Alámbrico K3000 RGB USB",
+  "c": "TECNOLOGIA",
+  "p": 87000,
+  "f": [
+   "Teclado gamer alámbrico K3000 (USB Gaming Keyboard) con iluminación RGB: ideal para jugar, estudiar y trabajar con estilo.",
+   "## Características principales",
+   "Conexión alámbrica por USB",
+   "Iluminación RGB de colores",
+   "Teclado completo con teclado numérico",
+   "Teclas de función con accesos multimedia",
+   "Soporte integrado para el celular",
+   "Teclas ergonómicas de pulsación suave y cómoda",
+   "Material agradable al tacto, resistente al agua y fácil de limpiar",
+   "Diseño gamer con agarraderas en la parte superior"
+  ],
+  "img": [
+   "assets/img/products/estudio/teclado-gamer-k3000-rgb-usb.webp"
+  ],
+  "k": "USB Gaming Keyboard, Gaming Key Board, K-3000, teclado gaming, teclado luces",
+  "id": "2146796"
  }
 
 ];

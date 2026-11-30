@@ -53,7 +53,7 @@ export function hasImage(p) {
 }
 
 const haystack = (p) =>
-  [p.n, p.id, label(p.c), ...(p.v || []).map((v) => v.n + " " + v.id)].join(" ").toLowerCase();
+  [p.n, p.id, label(p.c), p.k || "", ...(p.v || []).map((v) => v.n + " " + v.id)].join(" ").toLowerCase(); // k: palabras clave opcionales
 
 /** Filtra y ordena según el estado {q, cat, min, max, sort}. */
 export function query({ q = "", cat = "", min = "", max = "", sort = "" }) {
