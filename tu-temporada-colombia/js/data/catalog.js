@@ -873,6 +873,38 @@ export const PRODUCTS = [
   ],
   "k": "USB Gaming Keyboard, Gaming Key Board, K-3000, teclado gaming, teclado luces",
   "id": "2146796"
+ },
+
+ {
+  "n": "Guadaña Shindaiwa A Gasolina",
+  "c": "EQUIPOS",
+  "p": 380000,
+  "f": [
+   "¡Potencia, comodidad y rendimiento para mantener tus espacios siempre impecables! Ideal para cortar césped, maleza y vegetación en jardines, fincas, terrenos y zonas verdes.",
+   "## Características principales",
+   "Motor a gasolina de alto rendimiento",
+   "Cabezal de nylon para cortar césped y vegetación",
+   "Disco de corte para trabajos más exigentes",
+   "Manillar ergonómico que facilita el control",
+   "Protector de seguridad amplio",
+   "Arnés para mayor comodidad durante el trabajo",
+   "Estructura robusta y resistente",
+   "Incluye recipiente para mezcla de combustible",
+   "Kit de herramientas y accesorios para mantenimiento",
+   "## Contenido del paquete",
+   "Guadaña completa",
+   "Cabezal de nylon",
+   "Disco de corte",
+   "Protector de seguridad",
+   "Arnés",
+   "Recipiente para mezcla de combustible",
+   "Kit de herramientas y accesorios de mantenimiento"
+  ],
+  "img": [
+   "assets/img/products/estudio/guadana-shindaiwa-a-gasolina.webp"
+  ],
+  "k": "guadana, desbrozadora, guadañadora, cortadora de césped, cortamaleza, orilladora",
+  "id": "2279408"
  }
 
 ];
