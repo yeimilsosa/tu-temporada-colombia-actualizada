@@ -869,7 +869,7 @@ export const PRODUCTS = [
    "Diseño gamer con agarraderas en la parte superior"
   ],
   "img": [
-   "assets/img/products/estudio/teclado-gamer-k3000-rgb-usb.webp"
+   "assets/img/products/estudio/teclado-gamer-k3000-rgb-usb-k3000.webp"
   ],
   "k": "USB Gaming Keyboard, Gaming Key Board, K-3000, teclado gaming, teclado luces",
   "id": "2146796"
