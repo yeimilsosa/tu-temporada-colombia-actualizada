@@ -19,6 +19,7 @@ export const STUDIO = {
   "Nivel Láser 16 Líneas": { main: "nivel-laser-16-lineas-v2" },
   "Guadaña Eléctrica": { main: "guadana-electrica", all: true },
   "Pulidora Inalámbrica 128VT ST10": { main: "pulidora-inalambrica-128vt-st10", all: true },
+  "Motosierra Husqvarna 365": { main: "motosierra-husqvarna-365" },
   "Guadaña Shindaiwa A Gasolina": { main: "guadana-shindaiwa-a-gasolina" },
   "Teclado Gamer Alámbrico K3000 RGB USB": { main: "teclado-gamer-k3000-rgb-usb-k3000", extra: ["teclado-gamer-k3000-rgb-usb", "teclado-gamer-k3000-rgb-usb-anuncio"] },
   "Polichadora / Lijadora Eléctrica": { main: "polichadora-lijadora-electrica-kit", extra: ["polichadora-lijadora-electrica", "polichadora-lijadora-electrica-esponja", "polichadora-lijadora-electrica-partes"] },

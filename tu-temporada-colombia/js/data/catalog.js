@@ -905,6 +905,34 @@ export const PRODUCTS = [
   ],
   "k": "guadana, desbrozadora, guadañadora, cortadora de césped, cortamaleza, orilladora",
   "id": "2279408"
+ },
+
+ {
+  "n": "Motosierra Husqvarna 365",
+  "c": "EQUIPOS",
+  "p": 430000,
+  "f": [
+   "Una herramienta diseñada para trabajos exigentes de corte y actividades agrícolas y forestales.",
+   "## Características principales",
+   "Motor de alto rendimiento y gran potencia",
+   "Espada larga para cortes profundos y eficientes",
+   "Sistema antivibración para mayor comodidad",
+   "Arranque fácil y rápido",
+   "Diseño ergonómico y resistente",
+   "Ideal para uso en finca, carpintería o trabajos forestales",
+   "## Incluye",
+   "Motosierra Husqvarna 365",
+   "Espada y cadena",
+   "## Usos recomendados",
+   "Corte de troncos gruesos",
+   "Tala de árboles",
+   "Trabajo agrícola o forestal"
+  ],
+  "img": [
+   "assets/img/products/estudio/motosierra-husqvarna-365.webp"
+  ],
+  "k": "motosierra a gasolina, moto sierra, sierra de cadena, husqvarna 365",
+  "id": "2136364"
  }
 
 ];
