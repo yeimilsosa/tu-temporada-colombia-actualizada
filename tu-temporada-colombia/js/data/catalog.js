@@ -820,6 +820,36 @@ export const PRODUCTS = [
    "assets/img/products/hidro-lavadora-2-baterias-cinta-laser-instalacion.webp"
   ],
   "id": "1967654"
+ },
+
+ {
+  "n": "Polichadora / Lijadora Eléctrica",
+  "c": "EQUIPOS",
+  "p": 110000,
+  "f": [
+   "Polichadora y lijadora eléctrica con regulación de velocidad: ideal para pulir y dar brillo a la pintura del carro o la moto, lijar madera y renovar superficies en el hogar y el taller.",
+   "## Incluye",
+   "Polichadora / lijadora eléctrica",
+   "Mango auxiliar",
+   "Llave de ajuste",
+   "Disco de soporte autoadhesivo",
+   "Bonete de lana para pulir",
+   "Esponja para pulir",
+   "## Características principales",
+   "Regulación de velocidad continua",
+   "Botón de bloqueo del encendido para trabajo continuo",
+   "Mango de goma suave",
+   "Mango auxiliar para mayor control",
+   "Entradas de aire de refrigeración",
+   "Cabeza con recubrimiento de plástico suave",
+   "Disco autoadhesivo: cambia lijas y esponjas con facilidad",
+   "Funciona conectada a la corriente (con cable)",
+   "Disponible para compra y cotización"
+  ],
+  "img": [
+   "assets/img/products/estudio/polichadora-lijadora-electrica.webp"
+  ],
+  "id": "2267130"
  }
 
 ];
