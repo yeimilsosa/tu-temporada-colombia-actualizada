@@ -933,6 +933,32 @@ export const PRODUCTS = [
   ],
   "k": "motosierra a gasolina, moto sierra, sierra de cadena, husqvarna 365",
   "id": "2136364"
+ },
+
+ {
+  "n": "Compresor De Aire Portátil",
+  "c": "VEHICULOS",
+  "p": 80000,
+  "f": [
+   "Infla las llantas del carro, la moto o la bicicleta y tus balones donde estés, sin cables.",
+   "## Características principales",
+   "Diseño inalámbrico y recargable: batería integrada, no necesita estar conectado mientras lo usas",
+   "Medidor digital de presión: pantalla LED para ver la presión y elegir la configuración",
+   "Apagado automático: configuras la presión objetivo y se detiene al alcanzarla",
+   "4 modos preestablecidos: bicicletas, motocicletas, automóviles y balones",
+   "Modo manual para fijar la presión que necesites",
+   "Flujo de aire de 25 L/min",
+   "Carga por USB Tipo-C",
+   "## Incluye",
+   "Compresor de aire portátil",
+   "3 boquillas para distintos tipos de válvulas y objetos",
+   "Cable de carga Tipo-C"
+  ],
+  "img": [
+   "assets/img/products/estudio/compresor-de-aire-portatil.webp"
+  ],
+  "k": "inflador, inflador portátil, compresor portátil, bomba de aire, inflar llantas, inflador bicicleta, inflador moto, inflador balones",
+  "id": "1101593"
  }
 
 ];

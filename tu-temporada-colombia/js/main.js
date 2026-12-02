@@ -403,6 +403,7 @@ function onMarketClick(e) {
 }
 
 function updateMarket({ animate, reveal } = {}) {
+  if (view !== "market" || !$("[data-results]", app)) return; // la búsqueda con retraso puede llegar después de cambiar de página
   const f = state.filters;
   const current = CATEGORIES.find((c) => c[0] === f.cat);
   document.title = f.cat === TREND ? "Tendencias de temporada · Tu Temporada Colombia" : current ? `${current[1]} · Tu Temporada Colombia` : "Todos los productos · Tu Temporada Colombia";
