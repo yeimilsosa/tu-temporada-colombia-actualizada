@@ -1,5 +1,5 @@
 /** Componentes de interfaz reutilizables (plantillas HTML). */
-import { esc, formatCOP, label, productImages, small, isStudio } from "./catalog.js";
+import { esc, formatCOP, label, productImages, small, isStudio, isNew } from "./catalog.js";
 import { isSaved } from "./store.js";
 
 export const icon = (id, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
@@ -14,9 +14,9 @@ export function price(p, cls = "card__price") {
 }
 
 /**
- * Tarjeta: fotografía 1:1, nombre (2 líneas), categoría y precio. Misma estructura siempre.
- * Sobre la foto: corazón de guardados arriba a la derecha y, si hay varias fotos, flechas y
- * puntos para recorrerlas (js/shop/cards.js). Los controles van fuera del enlace para que
+ * Tarjeta: fotografía 1:1, categoría y código, nombre (2 líneas) y precio. Misma estructura siempre.
+ * Sobre la foto: «Nuevo» arriba a la izquierda, guardar y compartir arriba a la derecha y, si hay
+ * varias fotos, flechas y puntos para recorrerlas (js/shop/cards.js). Los controles van fuera del enlace para que
  * sean botones reales y no queden anidados dentro de un <a>.
  */
 export function card(p, i) {
@@ -34,20 +34,21 @@ export function card(p, i) {
         ? Array.from({ length: n }, (_, k) => `<i${k ? "" : ' class="is-on"'}></i>`).join("")
         : `<b data-pos>1</b>&thinsp;/&thinsp;${n}`}</span>`
     : "";
+  const ref = /^\d+$/.test(String(p.id || "")) ? ` · Ref. ${esc(p.id)}` : "";
   return `<article class="card" data-card data-i="${i}"${n > 1 ? ` data-slides="${n}"` : ""}>
     <a class="card__link" href="#producto-${i}">
-      <div class="card__media"><div class="card__slides">${media}</div>${hasDiscount(p) ? `<span class="card__badge">-${discount(p)}%</span>` : ""}</div>
+      <div class="card__media"><div class="card__slides">${media}</div>${hasDiscount(p) ? `<span class="card__badge">-${discount(p)}%</span>` : isNew(i) ? `<span class="card__badge card__badge--new">Nuevo</span>` : ""}</div>
+      <p class="card__cat">${esc(label(p.c))}${ref}</p>
       <h3 class="card__title">${name}</h3>
-      <p class="card__cat">${esc(label(p.c))}</p>
       ${price(p)}
     </a>
     <div class="card__actions">
-      <button class="btn btn--wa card__order" type="button" data-order="${i}" aria-label="Solicitar pedido por WhatsApp: ${name}">${icon("chat")}<span>Solicitar pedido</span></button>
-      <button class="btn btn--ghost card__cart" type="button" data-add-cart="${i}" aria-label="Agregar al carrito: ${name}">${icon("cart")}</button>
+      <button class="btn btn--wa card__order" type="button" data-order="${i}" aria-label="Pedir por WhatsApp: ${name}">${icon("chat")}<span>Pedir<span class="card__order-x"> por WhatsApp</span></span></button>
+      <button class="btn btn--ghost card__cart" type="button" data-add-cart="${i}" aria-label="Agregar al carrito: ${name}" title="Agregar al carrito">${icon("cart")}</button>
     </div>
-    <button class="card__share" type="button" data-share-product="${i}" aria-label="Compartir producto: ${name}">${icon("share")}<span>Compartir producto</span></button>
     <div class="card__over">
       <button class="card__fav" type="button" data-save="${i}" data-name="${name}" aria-pressed="${on}" aria-label="${on ? "Quitar de guardados" : "Guardar"}: ${name}">${icon("heart")}</button>
+      <button class="card__fav card__share-btn" type="button" data-share-product="${i}" aria-label="Compartir producto: ${name}" title="Compartir producto">${icon("share")}</button>
       ${nav}
     </div>
   </article>`;

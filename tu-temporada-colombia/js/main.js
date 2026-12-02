@@ -1,10 +1,11 @@
 /**
  * Punto de entrada: enrutador por hash y marketplace.
- * Rutas: (vacío) portada con el marketplace · #catalogo y #cat-N marketplace filtrado ·
+ * Rutas: (vacío) portada · #catalogo todos los productos · #cat-N categoría · #tendencias Tendencias de temporada ·
  * #producto-N detalle · #ref-<código> detalle por código (enlace para compartir) · #favoritos guardados
  * · #carrito carrito. #colecciones redirige al catálogo.
  */
-import { PRODUCTS, CATEGORIES, esc, waLink, activeCategories, seo } from "./shop/catalog.js";
+import { PRODUCTS, CATEGORIES, esc, waLink, activeCategories, seo, categoryImage, small, studioClass, TREND, TENDENCIAS, PROXIMAMENTE, trendIndexes } from "./shop/catalog.js";
+import { GRUPOS, EN_BARRA } from "./data/tienda.js";
 import { state, toggleSaved, pushRecent, onChange, addToCart, cartCount } from "./shop/store.js";
 import { cartView, openOrder, initOrder, closeOrder } from "./shop/order.js";
 import { initShare, closeShare, findBySlug } from "./shop/share.js";
@@ -38,10 +39,34 @@ const WA_GENERAL = waLink("Hola, quiero información de Tu Temporada Colombia.")
 $$("[data-wa]").forEach((a) => (a.href = WA_GENERAL));
 $("[data-year]").textContent = new Date().getFullYear();
 
+/* Menús de categorías: barra del header, panel «Todas las categorías», menú del celular y pie. */
 const cats = activeCategories();
-$("[data-cat-panel]").innerHTML = cats.map((c) => `<a class="cat-panel__item" href="#cat-${c.index}">${esc(c.name)}<small>${c.count}</small></a>`).join("");
-$("[data-mobile-cats]").innerHTML = cats.map((c) => `<a href="#cat-${c.index}">${esc(c.name)}<small>${c.count}</small></a>`).join("");
+const byCode = Object.fromEntries(cats.map((c) => [c.code, c]));
+const countText = (c) => (c.soon ? "Nueva" : `${c.count} ${c.count === 1 ? "producto" : "productos"}`);
+const thumb = (c) => {
+  const img = c.soon ? "" : categoryImage(c.code);
+  return `<span class="cat-thumb${c.soon ? " cat-thumb--soon" : ""}">${img ? `<img src="${small(img)}" alt="" loading="lazy"${studioClass(img)}>` : ""}</span>`;
+};
+$("[data-catbar]").innerHTML =
+  `<a class="catbar__link catbar__link--trend" href="#tendencias" data-catlink="${TREND}"><i class="dot" aria-hidden="true"></i>Tendencias de temporada</a>` +
+  cats.map((c, k) => `<a class="catbar__link${k >= EN_BARRA ? " catbar__link--extra" : ""}" href="#cat-${c.index}" data-catlink="${esc(c.code)}">${esc(c.name)}</a>`).join("");
+const trendThumbs = trendIndexes().slice(0, 3).map((i) => PRODUCTS[i].img[0]).filter(Boolean);
+$("[data-cat-panel]").innerHTML =
+  GRUPOS.map((g) => {
+    const items = g.c.map((code) => byCode[code]).filter(Boolean);
+    return items.length
+      ? `<div class="mega__group"><p class="mega__title">${esc(g.t)}</p>${items.map((c) => `<a class="mega__item" href="#cat-${c.index}">${thumb(c)}<span><b>${esc(c.name)}</b><small>${countText(c)}</small></span></a>`).join("")}</div>`
+      : "";
+  }).join("") +
+  `<a class="mega__feature" href="#tendencias"><span class="eyebrow">Tendencias de temporada</span><span class="mega__feature-title">${esc(TENDENCIAS.corto)}</span><span class="trend-card__thumbs" aria-hidden="true">${trendThumbs.map((src) => `<img src="${small(src)}" alt="" loading="lazy">`).join("")}</span><span class="mega__feature-cta">Ver selección →</span></a>`;
+$("[data-mobile-cats]").innerHTML = cats.map((c) => `<a href="#cat-${c.index}">${thumb(c)}<span>${esc(c.name)}</span><small>${c.soon ? "Nueva" : c.count}</small></a>`).join("");
 $("[data-footer-cats]").innerHTML = cats.map((c) => `<li><a href="#cat-${c.index}">${esc(c.name)}</a></li>`).join("");
+
+/** Marca en la barra la categoría que se está viendo. */
+function syncCatbar() {
+  const current = view === "market" ? state.filters.cat : "";
+  $$("[data-catlink]").forEach((a) => (a.dataset.catlink === current && current ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+}
 
 const catToggle = $("[data-cat-toggle]");
 const catPanel = $("#cat-panel");
@@ -75,6 +100,7 @@ let searchT = 0;
 searchInput.addEventListener("input", () => {
   state.filters.q = searchInput.value;
   searchClear.hidden = !searchInput.value;
+  if (view === "home" && searchInput.value.trim()) { state.filters.cat = ""; state.filters.sub = ""; location.hash = "catalogo"; return; }
   if (view !== "market") return;
   clearTimeout(searchT);
   searchT = setTimeout(() => updateMarket({ animate: true, reveal: true }), 160);
@@ -84,7 +110,7 @@ $("[data-search-form]").addEventListener("submit", (e) => {
   state.filters.q = searchInput.value;
   searchInput.blur();
   if (view === "market") updateMarket({ animate: true, reveal: true });
-  else location.hash = "catalogo";
+  else { state.filters.cat = ""; state.filters.sub = ""; location.hash = "catalogo"; }
 });
 searchClear.addEventListener("click", () => {
   searchInput.value = "";
@@ -197,12 +223,13 @@ function removeSavedCard(cardEl) {
   window.gsap.to(cardEl, { opacity: 0, scale: 0.97, duration: 0.3, ease: "power2.in", onComplete: done });
 }
 
-/** Ir al marketplace (sin repetir la intro). */
+/** Ir a la portada. */
 function goMarket() {
   if (location.hash) history.pushState(null, "", location.pathname + location.search);
   state.filters.cat = "";
-  if (view !== "market") route({ land: true });
-  else { updateMarket({ animate: true }); landOnMarket(true); }
+  state.filters.sub = "";
+  if (view !== "home") route({ land: true });
+  else landOnMarket(true);
 }
 
 /** Lleva el marketplace al inicio de la página. */
@@ -235,10 +262,14 @@ function parse() {
     return { name: "detail", i };
   }
   if (h === "catalogo" || h === "colecciones") return { name: "market", cat: "", land: true };
-  if (h.startsWith("cat-")) return { name: "market", cat: (CATEGORIES[+h.slice(4)] || [""])[0], land: true };
+  if (h === "tendencias") return { name: "market", cat: TREND, land: true };
+  if (h.startsWith("cat-")) {
+    const code = (CATEGORIES[+h.slice(4)] || [""])[0];
+    return { name: "market", cat: code === "NAVIDAD" ? TREND : code, land: true }; // la antigua «De temporada» es Tendencias
+  }
   if (h === "favoritos") return { name: "saved" };
   if (h === "carrito") return { name: "cart" };
-  return { name: "market", cat: null };
+  return { name: "home" };
 }
 
 function route(opts = {}) {
@@ -250,7 +281,8 @@ function route(opts = {}) {
 
   // Dentro del marketplace solo cambia la cuadrícula
   if (r.name === "market" && view === "market") {
-    if (r.cat !== null) state.filters.cat = r.cat;
+    if (r.cat !== state.filters.cat) state.filters.sub = "";
+    state.filters.cat = r.cat;
     updateMarket({ animate: true });
     if (r.land) revealBar();
     return;
@@ -261,10 +293,21 @@ function route(opts = {}) {
   const market = view === "market";
   document.body.classList.toggle("is-market", market);
 
-  if (market) {
-    if (r.cat !== null) state.filters.cat = r.cat;
-    app.innerHTML = V.market(state.filters);
+  if (view === "home") {
+    document.title = DEFAULT_TITLE;
+    seo(null);
+    closeOrder();
+    closeShare();
+    app.innerHTML = V.home();
     attachPromo($("[data-promo-slot]", app));
+    syncChrome();
+    if (prev) window.scrollTo(0, 0);
+    observe(app);
+  } else if (market) {
+    if (r.cat !== state.filters.cat) state.filters.sub = "";
+    state.filters.cat = r.cat;
+    detachPromo();
+    app.innerHTML = V.market(state.filters);
     bindMarket();
     updateMarket({ animate: false });
     syncChrome();
@@ -287,6 +330,7 @@ function route(opts = {}) {
     enterView(app);
     observe(app);
   }
+  syncCatbar();
   $$("[data-nav]").forEach((a) => ((a.dataset.nav === "favoritos" && view === "saved") || (a.dataset.nav === "carrito" && view === "cart") ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
 }
 
@@ -321,11 +365,19 @@ app.addEventListener("click", (e) => {
 });
 
 function onMarketClick(e) {
+  const sub = e.target.closest("[data-sub]");
+  if (sub) {
+    state.filters.sub = sub.dataset.sub;
+    updateMarket({ animate: true, reveal: true });
+    return;
+  }
   const chip = e.target.closest("[data-cat]");
   if (chip) {
     state.filters.cat = chip.dataset.cat;
+    state.filters.sub = "";
     const idx = CATEGORIES.findIndex((c) => c[0] === chip.dataset.cat);
-    history.replaceState(null, "", idx >= 0 ? `#cat-${idx}` : location.pathname + location.search + (location.hash ? "#catalogo" : ""));
+    history.replaceState(null, "", chip.dataset.cat === TREND ? "#tendencias" : idx >= 0 ? `#cat-${idx}` : "#catalogo");
+    syncCatbar();
     updateMarket({ animate: true, reveal: true });
     chip.scrollIntoView({ block: "nearest", inline: "nearest", behavior: smoothScroll() });
     return;
@@ -344,7 +396,7 @@ function onMarketClick(e) {
     const what = clear.dataset.clear || "price";
     if (what === "q" || what === "all") { state.filters.q = ""; searchInput.value = ""; searchClear.hidden = true; }
     if (what === "price" || what === "all") { state.filters.min = ""; state.filters.max = ""; }
-    if (what === "all") { state.filters.cat = ""; state.filters.sort = ""; const s = $("[data-sort]", app); if (s) s.value = ""; }
+    if (what === "all") { state.filters.cat = ""; state.filters.sub = ""; state.filters.sort = ""; const s = $("[data-sort]", app); if (s) s.value = ""; }
     closePrice();
     updateMarket({ animate: true, reveal: true });
   }
@@ -353,7 +405,12 @@ function onMarketClick(e) {
 function updateMarket({ animate, reveal } = {}) {
   const f = state.filters;
   const current = CATEGORIES.find((c) => c[0] === f.cat);
-  document.title = current ? `${current[1]} · Tu Temporada Colombia` : DEFAULT_TITLE;
+  document.title = f.cat === TREND ? "Tendencias de temporada · Tu Temporada Colombia" : current ? `${current[1]} · Tu Temporada Colombia` : "Todos los productos · Tu Temporada Colombia";
+  $("[data-market-head]", app).innerHTML = V.marketHead(f);
+  const subs = $("[data-subs]", app);
+  subs.innerHTML = V.subChips(f);
+  subs.hidden = !subs.innerHTML;
+  syncCatbar();
   seo(null);
   $$("[data-cat]", app).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === (f.cat || ""))));
   const priceOn = f.min !== "" || f.max !== "";
@@ -362,7 +419,7 @@ function updateMarket({ animate, reveal } = {}) {
   if (form) { form.min.value = f.min; form.max.value = f.max; }
   const { count, html } = V.results(f);
   $("[data-meta]", app).innerHTML = V.meta(f, count);
-  $("[data-count]", app).textContent = `${count} ${count === 1 ? "producto" : "productos"}`;
+  $("[data-count]", app).textContent = !count && PROXIMAMENTE[f.cat] ? "" : `${count} ${count === 1 ? "producto" : "productos"}`;
   const box = $("[data-results]", app);
   if (animate) swap(box, html, () => syncShowcases(box));
   else { box.innerHTML = html; syncShowcases(box); observe(app); }

@@ -51,9 +51,11 @@ html = html.replace(/\s*<link rel="stylesheet" href="css\/base.css">\s*<link rel
 const gsap = await readFile(join(root, "vendor/gsap.min.js"), "utf8");
 const st = await readFile(join(root, "vendor/ScrollTrigger.min.js"), "utf8");
 const safe = (s) => s.replace(/<\/script/gi, "<\\/script");
-html = html.replace(
-  /\s*<script src="vendor\/gsap.min.js" defer><\/script>\s*<script src="vendor\/ScrollTrigger.min.js" defer><\/script>\s*<script type="module" src="js\/main.js"><\/script>/,
-  () => `\n<script>${safe(gsap)}</script>\n<script>${safe(st)}</script>\n<script>window.__TTC_INLINE__=${JSON.stringify(inline)};</script>\n<script>${safe(bundle)}</script>\n<script>${safe(visitorCounter)}</script>`
+// ScrollTrigger es opcional: index.html ya no lo carga, pero se embebe si vuelve a estar.
+const scripts = /\s*<script src="vendor\/gsap.min.js" defer><\/script>(\s*<script src="vendor\/ScrollTrigger.min.js" defer><\/script>)?\s*<script type="module" src="js\/main.js"><\/script>/;
+if (!scripts.test(html)) throw new Error("index.html: no se encontraron las etiquetas <script> que se embeben");
+html = html.replace(scripts, (_m, withST) =>
+  `\n<script>${safe(gsap)}</script>${withST ? `\n<script>${safe(st)}</script>` : ""}\n<script>window.__TTC_INLINE__=${JSON.stringify(inline)};</script>\n<script>${safe(bundle)}</script>\n<script>${safe(visitorCounter)}</script>`
 );
 await mkdir(join(root, "dist"), { recursive: true });
 const out = join(root, "dist/tu-temporada-colombia.html");

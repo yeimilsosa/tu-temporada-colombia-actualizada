@@ -1,7 +1,8 @@
 /** Vistas de la tienda (plantillas). La interacción se conecta en main.js y gallery.js. */
-import { PRODUCTS, CATEGORIES, all, esc, label, activeCategories, small, query, features, waLink, formatCOP } from "./catalog.js";
+import { PRODUCTS, CATEGORIES, all, esc, label, activeCategories, small, query, features, waLink, formatCOP, studioClass, categoryImage, productImages, trendIndexes, newIndexes, subcats, catIndex, TREND, TENDENCIAS, PROXIMAMENTE } from "./catalog.js";
+import { DESCRIPCIONES, BENEFICIOS } from "../data/tienda.js";
 import { state, isSaved } from "./store.js";
-import { grid, icon, price } from "./ui.js";
+import { grid, icon, price, card } from "./ui.js";
 import { showcase, showcaseIndexes } from "./showcase.js";
 
 export const SORTS = [
@@ -11,21 +12,97 @@ export const SORTS = [
   ["n", "Nombre: A–Z"],
 ];
 
-/* ---------- Marketplace ---------- */
+/* ---------- Portada ---------- */
+const QUOTE_MSG = "Hola, Tu Temporada Colombia. Quiero cotizar un producto que no encontré en el catálogo: ";
+
+export function home() {
+  const cats = activeCategories();
+  const trend = trendIndexes();
+  const thumbs = trend.slice(0, 3).map((i) => productImages(PRODUCTS[i])[0]).filter(Boolean);
+  const tile = (c) => {
+    const img = c.soon ? "" : categoryImage(c.code);
+    const media = c.soon
+      ? `<span class="cat-tile__media cat-tile__media--soon"><b>Nueva categoría</b><small>Cuéntanos qué buscas y te lo cotizamos.</small></span>`
+      : `<span class="cat-tile__media">${img ? `<img src="${small(img)}" alt="" loading="lazy" decoding="async"${studioClass(img)}>` : ""}</span>`;
+    return `<a class="cat-tile" href="#cat-${c.index}">${media}<span class="cat-tile__row"><span class="cat-tile__name">${esc(c.name)}</span><small>${c.soon ? "Nueva" : c.count}</small></span></a>`;
+  };
+  return `
+  <div class="home">
+    <div class="wrap">
+      <section class="home-hero" aria-label="Destacados">
+        <div class="home-hero__promo"><div data-promo-slot></div></div>
+        ${trend.length ? `<a class="trend-card" href="#tendencias">
+          <span class="trend-card__copy">
+            <span class="eyebrow">Tendencias de temporada</span>
+            <span class="trend-card__title">${esc(TENDENCIAS.corto)}</span>
+            <span class="trend-card__text">${esc(TENDENCIAS.resumen || "")}</span>
+          </span>
+          <span class="trend-card__foot">
+            <span class="btn btn--solid trend-card__btn">Ver la selección ${icon("right")}</span>
+            <span class="trend-card__thumbs" aria-hidden="true">${thumbs.map((src) => `<img src="${small(src)}" alt="" decoding="async"${studioClass(src)}>`).join("")}</span>
+          </span>
+        </a>` : ""}
+      </section>
+
+      <section class="perks" aria-label="Por qué comprar en Tu Temporada Colombia">
+        ${BENEFICIOS.map((b, k) => `<div class="perk"><span class="perk__n">0${k + 1}</span><div><p class="perk__t">${esc(b.t)}</p><p class="perk__d">${esc(b.d)}</p></div></div>`).join("")}
+      </section>
+
+      <section class="home-sec" aria-labelledby="h-cats">
+        <div class="home-sec__head">
+          <h2 class="home-sec__title" id="h-cats">Compra por categoría</h2>
+          <a class="home-sec__link" href="#catalogo">${PRODUCTS.length} productos · ver catálogo completo ${icon("right")}</a>
+        </div>
+        <div class="cat-grid">
+          ${cats.map(tile).join("")}
+          <a class="cat-tile cat-tile--all" href="#catalogo"><span class="cat-tile__media cat-tile__media--all"><b>Ver el catálogo completo</b><small>${PRODUCTS.length} productos ${icon("right")}</small></span><span class="cat-tile__row"><span class="cat-tile__name">Todos los productos</span><small>${PRODUCTS.length}</small></span></a>
+        </div>
+      </section>
+
+      ${trend.length ? `<section class="home-sec trend-band" aria-labelledby="h-trend">
+        <div class="trend-band__intro">
+          <p class="eyebrow">${esc(TENDENCIAS.etiqueta)}</p>
+          <h2 class="home-sec__title" id="h-trend">${esc(TENDENCIAS.titulo)}</h2>
+          <p class="trend-band__text">${esc(TENDENCIAS.texto)}</p>
+          <a class="home-sec__link" href="#tendencias">Ver todas las tendencias ${icon("right")}</a>
+        </div>
+        <div class="grid trend-band__grid" data-grid>${trend.map((i) => card(PRODUCTS[i], i)).join("")}</div>
+      </section>` : ""}
+
+      <section class="home-sec" aria-labelledby="h-new">
+        <div class="home-sec__head">
+          <h2 class="home-sec__title" id="h-new">Recién llegados</h2>
+          <a class="home-sec__link" href="#catalogo">Ver todo ${icon("right")}</a>
+        </div>
+        <div class="grid" data-grid>${newIndexes().map((i) => card(PRODUCTS[i], i)).join("")}</div>
+      </section>
+
+      <section class="quote-band">
+        <div>
+          <h2 class="quote-band__title">¿Buscas algo que no está en el catálogo?</h2>
+          <p class="quote-band__text">Envíanos el nombre, una foto o un enlace del producto. Te respondemos con precio y disponibilidad, sin compromiso de compra.</p>
+        </div>
+        <div class="quote-band__cta">
+          <a class="btn quote-band__btn" href="${waLink(QUOTE_MSG)}" target="_blank" rel="noopener">${icon("chat")}Pedir cotización por WhatsApp</a>
+          <span>+57 316 529 8792</span>
+        </div>
+      </section>
+    </div>
+  </div>`;
+}
+
+/* ---------- Catálogo y categorías ---------- */
 export function market(f) {
   const cats = activeCategories();
-  const chips = [`<button type="button" class="chip" data-cat="" aria-pressed="${!f.cat}">Todos <small>${PRODUCTS.length}</small></button>`]
-    .concat(cats.map((c) => `<button type="button" class="chip" data-cat="${esc(c.code)}" aria-pressed="${f.cat === c.code}">${esc(c.name)} <small>${c.count}</small></button>`))
+  const chips = [`<button type="button" class="chip" data-cat="" aria-pressed="${!f.cat}">Todos <small>${PRODUCTS.length}</small></button>`,
+    `<button type="button" class="chip chip--trend" data-cat="${TREND}" aria-pressed="${f.cat === TREND}"><i class="dot" aria-hidden="true"></i>Tendencias <small>${trendIndexes().length}</small></button>`]
+    .concat(cats.map((c) => `<button type="button" class="chip" data-cat="${esc(c.code)}" aria-pressed="${f.cat === c.code}">${esc(c.name)} <small>${c.soon ? "Nueva" : c.count}</small></button>`))
     .join("");
   const priceOn = f.min !== "" || f.max !== "";
   return `
   <section class="market" aria-labelledby="h-market">
     <div class="wrap">
-      <div data-promo-slot></div>
-      <header class="welcome">
-        <h1 class="welcome__title" id="h-market">Explora nuestra tienda.</h1>
-        <p class="welcome__sub">${PRODUCTS.length} productos para cada momento, con envíos a toda Colombia.</p>
-      </header>
+      <header class="page-intro" data-market-head>${marketHead(f)}</header>
       <div class="market__bar" data-market-bar>
         <nav class="chips" aria-label="Categorías" data-chips>${chips}</nav>
         <div class="tools">
@@ -48,8 +125,49 @@ export function market(f) {
           </label>
         </div>
       </div>
+      <div class="subs" data-subs role="group" aria-label="Subcategorías"></div>
       <div class="market__meta" data-meta></div>
       <div class="market__results" data-results></div>
+    </div>
+  </section>`;
+}
+
+/** Encabezado del catálogo: ruta, título y descripción de la categoría (o de Tendencias). */
+export function marketHead(f) {
+  const crumbs = (name) => `<nav class="crumbs" aria-label="Ruta"><a href="#" data-home>Inicio</a><span aria-hidden="true">/</span>${name ? `<a href="#catalogo">Tienda</a><span aria-hidden="true">/</span><span>${esc(name)}</span>` : `<span>Tienda</span>`}</nav>`;
+  if (f.cat === TREND)
+    return `${crumbs("Tendencias de temporada")}<p class="eyebrow">${esc(TENDENCIAS.etiqueta)}</p><h1 class="page-intro__title" id="h-market">${esc(TENDENCIAS.titulo)}</h1><p class="page-intro__text">${esc(TENDENCIAS.texto)}</p>`;
+  if (f.cat) {
+    const name = label(f.cat);
+    const d = DESCRIPCIONES[f.cat];
+    return `${crumbs(name)}<h1 class="page-intro__title" id="h-market">${esc(name)}</h1>${d ? `<p class="page-intro__text">${esc(d)} Te confirmamos disponibilidad por WhatsApp antes de enviar.</p>` : ""}`;
+  }
+  return `${crumbs("")}<h1 class="page-intro__title" id="h-market">Todos los productos</h1><p class="page-intro__text">${PRODUCTS.length} productos para cada momento, con envíos a toda Colombia.</p>`;
+}
+
+/** Chips de subcategoría de la categoría actual (vacío si no tiene). */
+export function subChips(f) {
+  const list = f.cat && f.cat !== TREND ? subcats(f.cat) : [];
+  if (!list.length) return "";
+  const total = PRODUCTS.filter((p) => p.c === f.cat).length;
+  return [`<button type="button" class="sub" data-sub="" aria-pressed="${!f.sub}">Todas <small>${total}</small></button>`]
+    .concat(list.map((s) => `<button type="button" class="sub" data-sub="${esc(s.n)}" aria-pressed="${f.sub === s.n}">${esc(s.n)} <small>${s.idx.length}</small></button>`))
+    .join("");
+}
+
+/** Categoría nueva sin productos: mensaje para cotizar y lo que va a tener. */
+function soonPanel(cat) {
+  const name = label(cat);
+  const msg = `Hola, Tu Temporada Colombia. Quiero cotizar un producto de ${name.toLowerCase()}: `;
+  return `<section class="soon">
+    <div class="soon__main">
+      <h2 class="soon__title">Estamos armando esta sección</h2>
+      <p class="soon__text">Cuéntanos qué producto de ${esc(name.toLowerCase())} buscas y te lo cotizamos sin compromiso.</p>
+      <a class="btn btn--solid" href="${waLink(msg)}" target="_blank" rel="noopener">${icon("chat")}Cotizar por WhatsApp</a>
+    </div>
+    <div class="soon__list">
+      <p class="soon__label">Lo que vas a encontrar aquí</p>
+      <ul>${(PROXIMAMENTE[cat] || []).map((x) => `<li><span>${esc(x)}</span><small>Próximamente</small></li>`).join("")}</ul>
     </div>
   </section>`;
 }
@@ -67,6 +185,7 @@ export function meta(f, count) {
 
 export function results(f) {
   const r = query(f);
+  if (!r.length && f.cat && PROXIMAMENTE[f.cat] && !PRODUCTS.some((p) => p.c === f.cat)) return { count: 0, html: soonPanel(f.cat) };
   if (!r.length)
     return {
       count: 0,
@@ -74,7 +193,7 @@ export function results(f) {
     };
   // Carrusel destacado de la categoría (js/data/showcases.js): sus productos salen de la cuadrícula
   // para no mostrarse dos veces. El conteo sigue incluyéndolos.
-  const featured = f.cat ? showcaseIndexes(f.cat).filter((i) => r.some(([, j]) => j === i)) : [];
+  const featured = f.cat && !f.sub ? showcaseIndexes(f.cat).filter((i) => r.some(([, j]) => j === i)) : [];
   const rest = r.filter(([, j]) => !featured.includes(j));
   return { count: r.length, html: showcase(f.cat, featured) + (rest.length ? grid(rest) : "") };
 }

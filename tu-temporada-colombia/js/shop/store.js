@@ -58,7 +58,7 @@ export const state = {
   cart: cartList,
   galleryMode: read("gm", "c"),
   galleryCols: read("gc", 3),
-  filters: { q: "", cat: "", min: "", max: "", sort: "" },
+  filters: { q: "", cat: "", sub: "", min: "", max: "", sort: "" },
 };
 
 export function onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }

@@ -7,7 +7,7 @@
  * Las rutas de imagen apuntan a la versión grande; la versión de tarjeta termina en "-sm.webp".
  */
 export const WHATSAPP = "573165298792";
-export const CATEGORIES = [["EQUIPOS", "Equipos", "⚙️"], ["HERRAMIENTAS", "Herramientas", "🔧"], ["HOGAR", "Hogar", "🏠"], ["TECNOLOGIA", "Tecnología", "📱"], ["SALUD", "Salud y bienestar", "💚"], ["VEHICULOS", "Vehículos y motos", "🏍️"], ["BOLSOS, MORRALES, MALETAS", "Bolsos y maletas", "🎒"], ["Marroquinería", "Marroquinería", "👜"], ["JUGUETERIA", "Juguetería", "🧸"], ["MASCOTAS", "Mascotas", "🐾"], ["NAVIDAD", "De temporada", "🎄"]];
+export const CATEGORIES = [["EQUIPOS", "Equipos", "⚙️"], ["HERRAMIENTAS", "Herramientas", "🔧"], ["HOGAR", "Hogar", "🏠"], ["TECNOLOGIA", "Tecnología", "📱"], ["SALUD", "Salud y bienestar", "💚"], ["VEHICULOS", "Vehículos y motos", "🏍️"], ["BOLSOS, MORRALES, MALETAS", "Bolsos y maletas", "🎒"], ["Marroquinería", "Marroquinería", "👜"], ["JUGUETERIA", "Juguetería", "🧸"], ["MASCOTAS", "Mascotas", "🐾"], ["NAVIDAD", "De temporada", "🎄"], ["BELLEZA", "Belleza", "💄"]];
 export const PRODUCTS = [
  {
   "n": "Nivel Láser 16 Líneas",

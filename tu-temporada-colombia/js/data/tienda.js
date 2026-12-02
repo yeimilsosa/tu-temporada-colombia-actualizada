@@ -1,0 +1,89 @@
+/**
+ * Organización de la tienda: menú, categorías, Tendencias de temporada, subcategorías y textos.
+ * Se edita aquí sin tocar el código. Los productos siguen en js/data/catalog.js.
+ *
+ * - Las categorías se nombran por su código de CATEGORIES (js/data/catalog.js).
+ * - Los productos se nombran por su código ID (el campo "id" de cada producto).
+ */
+
+/** Tendencias de temporada: una vitrina. Los productos siguen en su propia categoría. */
+export const TENDENCIAS = {
+  etiqueta: "Tendencias de temporada · Diciembre",
+  corto: "Regalos para esta Navidad",
+  resumen: "Carro antigravedad, set de arte de 208 piezas y dron con cámara 4K.",
+  titulo: "Lo que más se regala esta Navidad",
+  texto: "Juguetes y regalos que se piden mucho en diciembre. Pide con tiempo y te confirmamos la entrega antes de Navidad.",
+  ids: ["2289247", "398360", "809534"], // Carro Antigravedad, Set de Arte 208 Piezas, Dron Doble Cámara 4K
+};
+
+/** Orden de las categorías en el menú, la portada y el pie de página. */
+export const MENU = [
+  "EQUIPOS",
+  "HERRAMIENTAS",
+  "TECNOLOGIA",
+  "HOGAR",
+  "BELLEZA",
+  "SALUD",
+  "VEHICULOS",
+  "JUGUETERIA",
+  "MASCOTAS",
+  "BOLSOS, MORRALES, MALETAS",
+  "Marroquinería",
+];
+
+/** Cuántas categorías del MENU van en la barra del computador (el resto, en «Todas las categorías»). */
+export const EN_BARRA = 8;
+
+/** Grupos del panel «Todas las categorías» (computador). */
+export const GRUPOS = [
+  { t: "Trabajo y movilidad", c: ["EQUIPOS", "HERRAMIENTAS", "VEHICULOS"] },
+  { t: "Casa y familia", c: ["HOGAR", "TECNOLOGIA", "JUGUETERIA", "MASCOTAS"] },
+  { t: "Para ti", c: ["BELLEZA", "SALUD", "BOLSOS, MORRALES, MALETAS", "Marroquinería"] },
+];
+
+/** Texto corto bajo el título de cada categoría. */
+export const DESCRIPCIONES = {
+  EQUIPOS: "Equipos eléctricos y a gasolina para jardín, limpieza, pulido, soldadura y medición.",
+  HERRAMIENTAS: "Herramientas manuales y eléctricas, accesorios y productos para construcción, reparación y mantenimiento.",
+  TECNOLOGIA: "Accesorios de tecnología para el trabajo, el estudio y el día a día.",
+  HOGAR: "Productos prácticos para la casa y la cocina.",
+  BELLEZA: "Cuidado personal, accesorios de belleza, productos para el cabello, cuidado facial y cosmética.",
+  SALUD: "Suplementos y productos de bienestar.",
+  VEHICULOS: "Accesorios para tu carro y tu moto.",
+  JUGUETERIA: "Juguetes, juegos y regalos para niños.",
+  MASCOTAS: "Accesorios para tus mascotas.",
+  "BOLSOS, MORRALES, MALETAS": "Maletas, morrales y kits escolares.",
+  Marroquinería: "Relojes, correas, billeteras y accesorios.",
+};
+
+/**
+ * Categorías nuevas que todavía no tienen productos: se muestran en el menú con el mensaje
+ * para cotizar por WhatsApp y esta lista de lo que van a tener. Cuando una categoría tenga
+ * productos, el mensaje desaparece solo.
+ */
+export const PROXIMAMENTE = {
+  HERRAMIENTAS: ["Herramientas manuales", "Herramientas eléctricas", "Accesorios", "Construcción y reparación", "Mantenimiento"],
+  BELLEZA: ["Cuidado del cabello", "Cuidado facial", "Cosmética", "Accesorios de belleza", "Cuidado personal"],
+};
+
+/** Subcategorías (filtros dentro de una categoría), por código ID de producto. */
+export const SUBCATEGORIAS = {
+  EQUIPOS: [
+    { n: "Jardín y corte", ids: ["963485", "2279408", "2136364"] },
+    { n: "Pulido y lijado", ids: ["2275150", "2267130"] },
+    { n: "Limpieza a presión", ids: ["1967654"] },
+    { n: "Medición", ids: ["2148020"] },
+    { n: "Soldadura", ids: ["2113507"] },
+  ],
+};
+
+/** Los últimos N productos agregados al catálogo llevan la etiqueta «Nuevo» y salen en «Recién llegados». */
+export const NUEVOS = 4;
+
+/** Razones para comprar (portada). Solo hechos que la tienda cumple. */
+export const BENEFICIOS = [
+  { t: "Envíos a toda Colombia", d: "Confirmamos el costo y el tiempo de entrega para tu ciudad." },
+  { t: "Pide por WhatsApp", d: "Arma tu pedido en la página y lo envías en un mensaje." },
+  { t: "Atención de personas", d: "Te respondemos nosotros, con disponibilidad real." },
+  { t: "Cotiza lo que no ves", d: "Si no está en el catálogo, te lo buscamos." },
+];
