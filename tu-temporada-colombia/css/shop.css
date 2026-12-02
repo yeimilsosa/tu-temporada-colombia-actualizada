@@ -1506,3 +1506,8 @@ body.has-order .wa-float, body.has-share .wa-float { display: none !important; }
   .trend-card__thumbs img + img { margin-left: -10px; }
   .card__share-btn { right: 44px; }
 }
+
+/* Tallas: aviso y botón «Consultar disponibilidad de talla» */
+.pdp__hint { margin-top: 12px; font-size: var(--fs-sm); color: var(--text-2); }
+.pdp__size-check { margin-top: 12px; height: 46px; }
+.pdp__size-check[aria-disabled="true"] { opacity: 0.55; }

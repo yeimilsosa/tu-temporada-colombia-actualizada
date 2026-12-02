@@ -4,7 +4,7 @@
  * #producto-N detalle · #ref-<código> detalle por código (enlace para compartir) · #favoritos guardados
  * · #carrito carrito. #colecciones redirige al catálogo.
  */
-import { PRODUCTS, CATEGORIES, esc, waLink, activeCategories, seo, categoryImage, small, studioClass, TREND, TENDENCIAS, PROXIMAMENTE, trendIndexes } from "./shop/catalog.js";
+import { PRODUCTS, CATEGORIES, esc, waLink, activeCategories, seo, categoryImage, small, studioClass, TREND, TENDENCIAS, PROXIMAMENTE, trendIndexes, plainOptions, sizeMessage } from "./shop/catalog.js";
 import { GRUPOS, EN_BARRA } from "./data/tienda.js";
 import { state, toggleSaved, pushRecent, onChange, addToCart, cartCount } from "./shop/store.js";
 import { cartView, openOrder, initOrder, closeOrder } from "./shop/order.js";
@@ -438,7 +438,15 @@ function onDetailClick(e) {
   if (step) { qtyInput.value = Math.max(1, Math.min(99, qty() + +step.dataset.pdpStep)); return; }
   if (e.target.closest("[data-pdp-order]")) { openOrder([{ i: detailCtx.i, v: detailCtx.v, q: qty() }]); return; }
   if (e.target.closest("[data-pdp-cart]")) { addAndTell(detailCtx.i, detailCtx.v, qty()); return; }
+  const sc = e.target.closest("[data-size-check]");
+  if (sc && sc.getAttribute("aria-disabled") === "true") {
+    e.preventDefault();
+    toast("Elige una talla primero");
+    $("[data-variants-block]", app)?.scrollIntoView({ behavior: smoothScroll(), block: "center" });
+    return;
+  }
   const vb = e.target.closest("[data-variant]");
+  if (vb && plainOptions(p)) { detailCtx.sync(+vb.dataset.variant); return; } // tallas: no cambian la foto
   if (vb) {
     gal.showVariant(+vb.dataset.variant);
     if (window.innerWidth <= 760) $("[data-gallery]", app).scrollIntoView({ behavior: smoothScroll(), block: "start" });
@@ -458,14 +466,16 @@ function renderDetail(i) {
     const v = vi >= 0 ? p.v[vi] : null;
     $$("[data-variant]", app).forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.variant === vi)));
     const name = $("[data-variant-name]", app);
-    if (name) name.textContent = v ? v.n : "";
+    if (name) name.textContent = v ? v.n : p.vl === "Talla" ? "Elige tu talla" : "";
     const ref = $("[data-ref]", app);
     if (ref) ref.textContent = (v && v.id) || p.id || "";
     const wa = $("[data-wa-product]", app);
     if (wa) wa.href = waLink(V.waMessage(p, v));
+    const sc = $("[data-size-check]", app);
+    if (sc) { sc.href = v ? waLink(sizeMessage(p, v)) : "#"; sc.setAttribute("aria-disabled", String(!v)); }
     if (detailCtx) detailCtx.v = vi;
   }
-  detailCtx = { p, gal, i, v: d.v };
+  detailCtx = { p, gal, i, v: d.v, sync: syncVariant };
   syncVariant(d.v);
 }
 

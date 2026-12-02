@@ -221,9 +221,10 @@ export function detail(i, d) {
   const feats = features(p)
     .map((x) => (x.h ? `<li class="features__h"><h3>${esc(x.h)}</h3></li>` : `<li>${esc(x.t)}</li>`))
     .join("");
+  const sizes = p.vl === "Talla";
   const variants = p.v
-    ? `<div class="pdp__block">
-        <p class="pdp__label"><span>${esc(p.vl || "Opciones")} · ${p.v.length} referencias</span><b data-variant-name>${v ? esc(v.n) : ""}</b></p>
+    ? `<div class="pdp__block" data-variants-block>
+        <p class="pdp__label"><span>${sizes ? `Tallas disponibles: ${p.v.map((x) => esc(x.n)).join(", ")}` : `${esc(p.vl || "Opciones")} · ${p.v.length} referencias`}</span><b data-variant-name>${v ? esc(v.n) : sizes ? "Elige tu talla" : ""}</b></p>
         <div class="variants" role="group" aria-label="${esc(p.vl || "Opciones")}">${p.v
           .map((vv, k) => {
             const img = vv.img && vv.img[0];
@@ -232,6 +233,8 @@ export function detail(i, d) {
             }${esc(vv.n)}</button>`;
           })
           .join("")}</div>
+        ${sizes ? `<p class="pdp__hint">Elige tu talla y consulta la disponibilidad por WhatsApp antes de comprar.</p>
+        <a class="btn btn--ghost btn--block pdp__size-check" data-size-check href="#" target="_blank" rel="noopener" aria-disabled="true">${icon("chat")}Consultar disponibilidad de talla</a>` : ""}
       </div>`
     : "";
   const related = all().filter(([q, j]) => q.c === p.c && j !== i).concat(all().filter(([q]) => q.c !== p.c)).slice(0, 4);

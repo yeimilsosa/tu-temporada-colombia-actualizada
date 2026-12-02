@@ -19,6 +19,7 @@ export const STUDIO = {
   "Nivel Láser 16 Líneas": { main: "nivel-laser-16-lineas-v2" },
   "Guadaña Eléctrica": { main: "guadana-electrica", all: true },
   "Pulidora Inalámbrica 128VT ST10": { main: "pulidora-inalambrica-128vt-st10", all: true },
+  "Guantes Fox Protección Moto Lluvia Viaje": { main: "guantes-fox-proteccion-moto", extra: ["guantes-fox-proteccion-moto-detalles"] },
   "Compresor De Aire Portátil": { main: "compresor-de-aire-portatil", extra: ["compresor-de-aire-portatil-vistas", "compresor-de-aire-portatil-accesorios"] },
   "Motosierra Husqvarna 365": { main: "motosierra-husqvarna-365" },
   "Guadaña Shindaiwa A Gasolina": { main: "guadana-shindaiwa-a-gasolina" },

@@ -84,7 +84,7 @@ export function hasImage(p) {
 }
 
 const haystack = (p) =>
-  [p.n, p.id, label(p.c), p.k || "", ...(p.v || []).map((v) => v.n + " " + v.id)].join(" ").toLowerCase(); // k: palabras clave opcionales
+  [p.n, p.id, label(p.c), p.k || "", ...(p.v || []).map((v) => v.n + " " + (v.id || ""))].join(" ").toLowerCase(); // k: palabras clave opcionales
 
 /** Filtra y ordena según el estado {q, cat, sub, min, max, sort}. */
 export function query({ q = "", cat = "", sub = "", min = "", max = "", sort = "" }) {
@@ -106,6 +106,16 @@ export function query({ q = "", cat = "", sub = "", min = "", max = "", sort = "
   return r;
 }
 
+/** ¿Las opciones del producto no tienen fotos propias (tallas, por ejemplo)? */
+export const plainOptions = (p) => !!(p.v && p.v.length && !p.v.some((v) => v.img && v.img.length));
+
+/** Mensaje de WhatsApp para consultar una talla: el del producto ("ms", con {talla}) o uno general. */
+export function sizeMessage(p, v) {
+  const talla = v ? v.n : "";
+  if (p.ms) return p.ms.replace(/\{talla\}/g, talla);
+  return `Hola, estoy interesado en: ${p.n}${p.id ? `, ID ${p.id}` : ""}. Quisiera consultar la disponibilidad de la talla ${talla}. ¿Me pueden brindar información para realizar mi compra?`;
+}
+
 /**
  * Diapositivas de la galería de detalle (misma estructura que el original):
  * vistas generales y luego las imágenes de cada variante con su referencia.
@@ -118,7 +128,8 @@ export function slides(p) {
     at.set(s, out.length);
     out.push({ s, vi: -1, l: "Vista general", r: p.id });
   });
-  (p.v || []).forEach((v, k) => {
+  // Opciones sin fotos propias (p. ej. tallas): no agregan diapositivas; se eligen en la ficha.
+  if (!plainOptions(p)) (p.v || []).forEach((v, k) => {
     (v.img && v.img.length ? v.img : [null]).forEach((s) => {
       // Si la foto ya está en la galería no se repite: ese slide también representa a la variante.
       if (s && at.has(s)) {

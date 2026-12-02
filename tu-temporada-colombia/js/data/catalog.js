@@ -959,6 +959,45 @@ export const PRODUCTS = [
   ],
   "k": "inflador, inflador portátil, compresor portátil, bomba de aire, inflar llantas, inflador bicicleta, inflador moto, inflador balones",
   "id": "1101593"
+ },
+
+ {
+  "n": "Guantes Fox Protección Moto Lluvia Viaje",
+  "c": "VEHICULOS",
+  "p": 70000,
+  "f": [
+   "Protección total, agarre seguro y comodidad profesional para cada recorrido en moto, sin importar el clima ni el terreno.",
+   "Diseñados para acompañarte en tus recorridos diarios, viajes largos y actividades deportivas, ofreciendo comodidad y protección durante la conducción.",
+   "## Usos y aplicaciones",
+   "Conducción diaria en ciudad",
+   "Viajes largos por carretera",
+   "Lluvia intensa y clima frío",
+   "Uso deportivo y recreativo",
+   "Trabajo en moto: domicilios, mensajería y reparto",
+   "Touring, sport, naked, enduro y uso urbano",
+   "## Tallas disponibles",
+   "S, M, L y XL (consulta la disponibilidad de tu talla por WhatsApp)",
+   "## Compatibilidad y escenarios de uso",
+   "Motos urbanas y de trabajo",
+   "Motos deportivas y naked",
+   "Motos touring y de viaje",
+   "Motos enduro y doble propósito",
+   "Scooters",
+   "Uso recreativo y profesional"
+  ],
+  "img": [
+   "assets/img/products/estudio/guantes-fox-proteccion-moto.webp"
+  ],
+  "vl": "Talla",
+  "v": [
+   { "n": "S" },
+   { "n": "M" },
+   { "n": "L" },
+   { "n": "XL" }
+  ],
+  "ms": "Hola, estoy interesado en los Guantes Fox Protección Moto Lluvia Viaje, ID 2076111. Quisiera consultar la disponibilidad de la talla {talla}. ¿Me pueden brindar información para realizar mi compra?",
+  "k": "guantes para moto, guantes moto, guantes motociclista, guantes lluvia, guantes protección, guantes ciudad deporte, fox",
+  "id": "2076111"
  }
 
 ];
