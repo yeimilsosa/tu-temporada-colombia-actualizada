@@ -34,7 +34,7 @@ export function card(p, i) {
         ? Array.from({ length: n }, (_, k) => `<i${k ? "" : ' class="is-on"'}></i>`).join("")
         : `<b data-pos>1</b>&thinsp;/&thinsp;${n}`}</span>`
     : "";
-  const ref = /^\d+$/.test(String(p.id || "")) ? ` · Ref. ${esc(p.id)}` : "";
+  const ref = /^\d+$/.test(String(p.id || "")) ? ` · Ref.&nbsp;${esc(p.id)}` : "";
   return `<article class="card" data-card data-i="${i}"${n > 1 ? ` data-slides="${n}"` : ""}>
     <a class="card__link" href="#producto-${i}">
       <div class="card__media"><div class="card__slides">${media}</div>${hasDiscount(p) ? `<span class="card__badge">-${discount(p)}%</span>` : isNew(i) ? `<span class="card__badge card__badge--new">Nuevo</span>` : ""}</div>

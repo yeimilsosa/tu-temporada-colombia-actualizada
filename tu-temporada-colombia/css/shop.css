@@ -1435,7 +1435,10 @@ body.has-share { overflow: hidden; }
 .card__share-btn { right: 46px; }
 .card__share-btn .icon { width: 16px; height: 16px; }
 .card__order { font-size: 0.8125rem; }
-@media (max-width: 600px) { .card__order-x { display: none; } }
+@media (max-width: 600px) {
+  .card__order-x { display: none; }
+  .card__cat { white-space: normal; line-height: 1.35; } /* el código se ve completo en tarjetas angostas */
+}
 
 /* ---------- Botón flotante de WhatsApp (celular) ---------- */
 .wa-float { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 36; display: none; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--text); color: var(--surface); box-shadow: 0 10px 24px rgba(20, 20, 20, 0.25); }

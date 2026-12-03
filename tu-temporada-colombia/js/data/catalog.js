@@ -998,6 +998,49 @@ export const PRODUCTS = [
   "ms": "Hola, estoy interesado en los Guantes Fox Protección Moto Lluvia Viaje, ID 2076111. Quisiera consultar la disponibilidad de la talla {talla}. ¿Me pueden brindar información para realizar mi compra?",
   "k": "guantes para moto, guantes moto, guantes motociclista, guantes lluvia, guantes protección, guantes ciudad deporte, fox",
   "id": "2076111"
+ },
+
+ {
+  "n": "Combo Hidrolavadora Inalámbrica + Compresor de Aire Portátil LCD 150 PSI",
+  "c": "VEHICULOS",
+  "p": 180000,
+  "f": [
+   "Dos equipos en un solo combo: hidrolavadora inalámbrica de doble batería para limpiar donde quieras y compresor de aire digital para mantener la presión perfecta en llantas y pelotas.",
+   "## Hidrolavadora inalámbrica de alta presión, doble batería",
+   "Potencia sin cables para limpiar donde quieras",
+   "Diseño inalámbrico, práctico y portátil",
+   "Batería doble de 4000 mAh de ion-litio para mayor duración",
+   "Funciona sin manguera fija: toma agua desde balde, botella o piscina",
+   "Ideal para limpiar autos, motos, bicicletas, patios, fachadas, paredes, ventanas, pisos y jardines",
+   "También útil para regar plantas o aplicar pesticidas",
+   "Material: plástico ABS resistente",
+   "Color: negro",
+   "Limpieza profunda, sin esfuerzo y totalmente portátil",
+   "## Accesorios de la hidrolavadora",
+   "2 baterías recargables",
+   "Manguera de 5 m",
+   "Varilla",
+   "2 boquillas",
+   "Botella de espuma",
+   "Conector",
+   "Cable de carga",
+   "## Compresor de aire digital portátil con pantalla LCD, 150 PSI",
+   "Pequeño, potente y listo para inflar lo que necesites",
+   "Presión máxima: 150 PSI",
+   "Pantalla digital LCD con lectura precisa y 4 unidades: PSI / KPA / BAR / KG/CM²",
+   "Apagado automático al alcanzar la presión indicada",
+   "4 modos preestablecidos: auto, moto, bicicleta y pelotas",
+   "Luz LED integrada para uso nocturno o emergencias",
+   "Batería recargable de 4000 mAh (7.4 V)",
+   "Se carga por USB tipo C, rápido y seguro",
+   "Compacto y liviano: 90 x 48 x 138 mm / 400 g",
+   "Ideal para mantener la presión perfecta en llantas y pelotas, estés donde estés"
+  ],
+  "img": [
+   "assets/img/products/estudio/combo-hidrolavadora-compresor-150-psi.webp"
+  ],
+  "k": "combo, hidrolavadora, hidro lavadora, lavadora a presión, compresor, inflador, bomba de aire, lavar carro, lavar moto, 150 psi",
+  "id": "1988800"
  }
 
 ];
