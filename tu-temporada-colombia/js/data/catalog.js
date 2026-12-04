@@ -1041,6 +1041,38 @@ export const PRODUCTS = [
   ],
   "k": "combo, hidrolavadora, hidro lavadora, lavadora a presión, compresor, inflador, bomba de aire, lavar carro, lavar moto, 150 psi",
   "id": "1988800"
+ },
+
+ {
+  "n": "Hidrolavadora Inalámbrica 48V LCD 150 PSI",
+  "c": "VEHICULOS",
+  "p": 115000,
+  "f": [
+   "Lava tu carro, tu moto, los pisos y las fachadas donde quieras, sin cables y con dos baterías de 48V.",
+   "## Características principales",
+   "2 baterías 48V MAX de larga duración",
+   "Chorro de agua potente y uniforme",
+   "Boquillas intercambiables para distintos tipos de lavado",
+   "Depósito espumador para jabón",
+   "Manguera de succión resistente y flexible",
+   "Maletín rígido de transporte",
+   "Mango ergonómico con gatillo de fácil control",
+   "Estructura robusta y compacta",
+   "## Beneficios clave",
+   "Lava tu vehículo sin pagar autolavados",
+   "Limpia pisos, paredes y fachadas fácilmente",
+   "Ideal para jardines y muebles exteriores",
+   "Uso inalámbrico total, sin cables molestos",
+   "Ahorro de agua frente a métodos tradicionales",
+   "Resultados rápidos y profesionales",
+   "Fácil de guardar y transportar",
+   "Uso cómodo y seguro"
+  ],
+  "img": [
+   "assets/img/products/estudio/hidrolavadora-inalambrica-48v.webp"
+  ],
+  "k": "hidrolavadora, hidro lavadora, lavadora a presión, hidrolavadora inalámbrica, 48v, 150 psi, lavar carro, lavar moto",
+  "id": "2038760"
  }
 
 ];
