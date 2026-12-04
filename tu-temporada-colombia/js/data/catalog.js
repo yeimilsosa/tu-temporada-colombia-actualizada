@@ -1073,6 +1073,26 @@ export const PRODUCTS = [
   ],
   "k": "hidrolavadora, hidro lavadora, lavadora a presión, hidrolavadora inalámbrica, 48v, 150 psi, lavar carro, lavar moto",
   "id": "2038760"
+ },
+
+ {
+  "n": "Dispensador de Agua XL 6,5 L",
+  "c": "MASCOTAS",
+  "p": 180000,
+  "f": [
+   "Agua fresca y filtrada todo el día. Su flujo continuo anima a tu gato o perro a tomar más agua, y su gran capacidad te da días de tranquilidad.",
+   "## Características principales",
+   "Capacidad de 6,5 litros",
+   "Tanque translúcido para ver el nivel de agua",
+   "Sistema de filtrado",
+   "Funcionamiento silencioso",
+   "Para gatos y perros"
+  ],
+  "img": [
+   "assets/img/products/estudio/dispensador-agua-xl-6-5l.webp"
+  ],
+  "k": "dispensador de agua, bebedero, fuente de agua, bebedero para perros, bebedero para gatos, fuente para mascotas, agua mascotas",
+  "id": "2343776"
  }
 
 ];
