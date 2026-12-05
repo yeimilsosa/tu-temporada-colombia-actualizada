@@ -32,7 +32,6 @@ export const STUDIO = {
   "Hidro Lavadora 2 Baterías Cinta Láser": { main: "hidro-lavadora-2-baterias-cinta-laser", extra: ["hidro-lavadora-2-baterias-cinta-laser-nivel"], all: true },
   "Soldador Inverter 3 en 1": { main: "soldador-inverter-3-en-1" },
   "Maleta Antirrobo Semipermeable Cuerina Alta Calidad": { main: "maleta-antirrobo" },
-  "Comedero para Mascotas de Rodillo": { main: "comedero-mascotas-rodillo" },
   "Intercomunicador para Moto": { main: "intercomunicador-moto" },
   "Set de Arte 208 Piezas": {
     main: "set-de-arte-208-piezas-rosado",

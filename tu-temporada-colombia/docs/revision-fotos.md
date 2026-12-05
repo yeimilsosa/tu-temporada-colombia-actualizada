@@ -16,7 +16,6 @@ original para comparar**.
 | Guadaña Eléctrica | `05/guadana_electrica.png` | `estudio/guadana-electrica.webp` | Mismo kit: guadaña, maletín, cuchillas, batería, cargador, guantes y gafas. |
 | Soldador Inverter 3 en 1 | `05/soldador_inverter.png` | `estudio/soldador-inverter-3-en-1.webp` | Es la foto original con fondo beige. |
 | Maleta Antirrobo | `05/maleta_antirrobo.png` | `estudio/maleta-antirrobo.webp` | Mismo bolso, candado de clave y puerto USB. No aparece el texto «FASHION» del frente. |
-| Comedero para Mascotas de Rodillo | `05/comedero_mascotas.png` | `estudio/comedero-mascotas-rodillo.webp` | Misma base gris y rodillo verde. |
 | Intercomunicador para Moto | `05/intercomunicador_moto.png` | `estudio/intercomunicador-moto.webp` | Mismo equipo (aro de luz y pantalla). **Revisar:** la foto incluye un casco; confirma si el casco no se vende con el producto. |
 | Set de Arte 208 Piezas · Rosado | `05/set_arte.png` | `estudio/set-de-arte-208-piezas-rosado.webp` | Mismo estuche rosado. La variante Azul conserva su foto original. |
 | Set Reloj, Correa, Billetera, Gorra y Llavero · Negro | `04/negro.png` | `estudio/set-reloj-correa-billetera-negro.webp` | Foto original del color con fondo beige. También es la portada del producto. |

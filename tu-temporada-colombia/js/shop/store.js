@@ -23,6 +23,7 @@ const write = (k, v) => {
  */
 const REMOVALS = [
   [2, [3, 7]], // 2026-11: Luces Cortina LED Inteligente 3x3 (3) y Closet de Tela Ref. 2 (7)
+  [3, [4]], // 2026-12: Comedero para Mascotas de Rodillo (ID 631293)
 ];
 const CATALOG_VERSION = REMOVALS.length ? REMOVALS[REMOVALS.length - 1][0] : 1;
 

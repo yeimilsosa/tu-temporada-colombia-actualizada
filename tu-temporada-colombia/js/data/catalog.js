@@ -114,26 +114,6 @@ export const PRODUCTS = [
   "id": "2023178"
  },
  {
-  "n": "Comedero para Mascotas de Rodillo",
-  "c": "MASCOTAS",
-  "p": 65000,
-  "f": [
-   "Comedero lento con rodillo interactivo",
-   "Juguete de entrenamiento para perros y gatos",
-   "Dos salidas de alimento: grano grande y grano pequeño",
-   "Base con puntas que hace más lento el comer",
-   "Fácil de armar",
-   "Apto para perros de diferentes tamaños",
-   "Se recomienda supervisar el juego"
-  ],
-  "img": [
-   "assets/img/products/comedero-para-mascotas-de-rodillo-6f83154696.webp",
-   "assets/img/products/comedero-para-mascotas-de-rodillo-206bc53a6f.webp",
-   "assets/img/products/comedero-para-mascotas-de-rodillo-52d6baee18.webp"
-  ],
-  "id": "631293"
- },
- {
   "n": "Intercomunicador para Moto",
   "c": "VEHICULOS",
   "p": 130000,

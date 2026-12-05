@@ -20,7 +20,6 @@ ACCEPTED = {
     '05_Otros_productos_preparados/guadana_electrica.png': 'guadana-electrica',
     '05_Otros_productos_preparados/soldador_inverter.png': 'soldador-inverter-3-en-1',
     '05_Otros_productos_preparados/maleta_antirrobo.png': 'maleta-antirrobo',
-    '05_Otros_productos_preparados/comedero_mascotas.png': 'comedero-mascotas-rodillo',
     '05_Otros_productos_preparados/intercomunicador_moto.png': 'intercomunicador-moto',
     '05_Otros_productos_preparados/set_arte.png': 'set-de-arte-208-piezas-rosado',
     '04_Set_hombre_4_colores_fondo_beige/negro.png': 'set-reloj-correa-billetera-negro',
