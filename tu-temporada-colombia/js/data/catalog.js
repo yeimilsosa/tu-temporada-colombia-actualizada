@@ -1093,6 +1093,37 @@ export const PRODUCTS = [
   ],
   "k": "dispensador de agua, bebedero, fuente de agua, bebedero para perros, bebedero para gatos, fuente para mascotas, agua mascotas",
   "id": "2343776"
+ },
+
+ {
+  "n": "Cepillo y Secador para Mascotas 2 en 1",
+  "c": "MASCOTAS",
+  "p": 72500,
+  "f": [
+   "Práctico cepillo secador eléctrico diseñado para facilitar el cuidado y arreglo del pelaje de perros y gatos. Combina las funciones de cepillado y secado en un solo dispositivo, ayudando a mantener el pelaje limpio, desenredado y con una apariencia cuidada.",
+   "Ideal para facilitar la rutina de aseo de tu mascota desde la comodidad de tu hogar.",
+   "## Características",
+   "Tipo: cepillo secador eléctrico 2 en 1",
+   "Funciones: cepillado y secado",
+   "Uso: perros y gatos",
+   "Salida de aire: permite secar el pelaje durante el cepillado",
+   "Diseño: ergonómico y portátil",
+   "Cepillado: ayuda a retirar pelo suelto y desenredar",
+   "Aplicación: aseo y cuidado del pelaje",
+   "Alimentación: eléctrica, según versión",
+   "## Beneficios",
+   "Combina cepillado y secado en un solo producto",
+   "Facilita el arreglo del pelaje después del baño",
+   "Ayuda a reducir el pelo suelto en la mascota",
+   "Permite desenredar el pelo durante el cuidado diario",
+   "Facilita la rutina de aseo en casa",
+   "Es una alternativa práctica para perros y gatos de diferentes tipos de pelaje"
+  ],
+  "img": [
+   "assets/img/products/estudio/cepillo-secador-mascotas-2-en-1.webp"
+  ],
+  "k": "cepillo para mascotas, secador para mascotas, secador perros, cepillo gatos, pet grooming dryer, peluquería mascotas",
+  "id": "150358"
  }
 
 ];
