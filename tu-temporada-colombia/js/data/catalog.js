@@ -1104,6 +1104,30 @@ export const PRODUCTS = [
   ],
   "k": "cepillo para mascotas, secador para mascotas, secador perros, cepillo gatos, pet grooming dryer, peluquería mascotas",
   "id": "150358"
+ },
+
+ {
+  "n": "Purificador de Agua",
+  "c": "HOGAR",
+  "p": 60000,
+  "f": [
+   "Purificador de agua para grifo o llave de cocina: una solución práctica para el hogar, diseñada para ayudar a filtrar impurezas presentes en el agua de la llave.",
+   "Su sistema incorpora un cartucho de cerámica que contribuye al proceso de filtración de partículas y sedimentos.",
+   "## Diseñado para ayudar a filtrar",
+   "Óxido y sedimentos",
+   "Partículas de polvo",
+   "Coloides y otras impurezas",
+   "Otras partículas presentes en el agua",
+   "## Beneficios",
+   "Se instala en el grifo o la llave de la cocina",
+   "Cartucho de cerámica para la filtración de partículas y sedimentos",
+   "Contribuye a mejorar el proceso de filtración del agua utilizada en el hogar"
+  ],
+  "img": [
+   "assets/img/products/estudio/purificador-agua-grifo.webp"
+  ],
+  "k": "purificador de agua, filtro de agua, filtro para grifo, filtro para llave, filtro cocina, water purifier, cartucho cerámica",
+  "id": "1647926"
  }
 
 ];
