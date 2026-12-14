@@ -1153,6 +1153,29 @@ export const PRODUCTS = [
   ],
   "k": "filtro de agua, purificador de agua, filtro bioenergético, biowater, filtro 14 litros, filtro por gravedad, filtro cerámica, agua alcalina, filtro mineralizador, dispensador de agua",
   "id": "2206458"
+ },
+
+ {
+  "n": "Juego de Herramientas Mecánicas Raches 216 Pcs",
+  "c": "HERRAMIENTAS",
+  "p": 295000,
+  "f": [
+   "Juego de herramientas mecánicas completo de 216 piezas, tipo maletín, ideal para talleres, motos, carros y trabajos del hogar.",
+   "Incluye llaves combinadas, dados, copas largas, puntas, extensiones y matracas de diferentes medidas. Fabricado en acero resistente para mayor durabilidad y precisión.",
+   "## Características principales",
+   "Maletín organizado y portátil",
+   "Matracas ergonómicas antideslizantes",
+   "Gran variedad de accesorios y medidas",
+   "Ideal para mecánica, mantenimiento y bricolaje",
+   "Herramientas resistentes y de alta calidad",
+   "## Ideal para",
+   "Profesionales, mecánicos, aficionados a la mecánica y personas que necesitan un equipo completo para trabajos de mantenimiento y uso doméstico"
+  ],
+  "img": [
+   "assets/img/products/estudio/juego-herramientas-raches-216-pcs.webp"
+  ],
+  "k": "juego de herramientas, kit de herramientas, maletín de herramientas, raches, ratchet, matraca, copas, dados, llaves combinadas, puntas, 216 piezas, herramientas mecánicas, mecánica moto, mecánica carro",
+  "id": "2158212"
  }
 
 ];
