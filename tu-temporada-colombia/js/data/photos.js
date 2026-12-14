@@ -21,6 +21,7 @@ export const STUDIO = {
   "Pulidora Inalámbrica 128VT ST10": { main: "pulidora-inalambrica-128vt-st10", all: true },
   "Cepillo y Secador para Mascotas 2 en 1": { main: "cepillo-secador-mascotas-2-en-1", extra: ["cepillo-secador-mascotas-2-en-1-cerdas-135", "cepillo-secador-mascotas-2-en-1-uso"] },
   "Purificador de Agua": { main: "purificador-agua-grifo" },
+  "Filtro De Agua Bioenergético Biowater 14 Litros": { main: "filtro-biowater-14l", extra: ["filtro-biowater-14l-hogar", "filtro-biowater-14l-capas"] },
   "Dispensador de Agua XL 6,5 L": { main: "dispensador-agua-xl-6-5l", extra: ["dispensador-agua-xl-6-5l-estructura", "dispensador-agua-xl-6-5l-filtrado", "dispensador-agua-xl-6-5l-silencioso", "dispensador-agua-xl-6-5l-producto"] },
   "Hidrolavadora Inalámbrica 48V LCD 150 PSI": { main: "hidrolavadora-inalambrica-48v", extra: ["hidrolavadora-inalambrica-48v-baterias", "hidrolavadora-inalambrica-48v-maletin", "hidrolavadora-inalambrica-48v-filtro"] },
   "Combo Hidrolavadora Inalámbrica + Compresor de Aire Portátil LCD 150 PSI": { main: "combo-hidrolavadora-compresor-150-psi" },

@@ -1128,6 +1128,31 @@ export const PRODUCTS = [
   ],
   "k": "purificador de agua, filtro de agua, filtro para grifo, filtro para llave, filtro cocina, water purifier, cartucho cerámica",
   "id": "1647926"
+ },
+
+ {
+  "n": "Filtro De Agua Bioenergético Biowater 14 Litros",
+  "c": "HOGAR",
+  "p": 114900,
+  "f": [
+   "Filtro purificador de agua bioenergético de 14 litros: un sistema doméstico no eléctrico que procesa el agua por gravedad.",
+   "## Características principales",
+   "Capacidad total: 14 litros (por lo general 6 litros en el tanque superior de llenado y 8 litros en el tanque inferior de suministro)",
+   "Dimensiones: 27 cm de diámetro y 58 cm de altura",
+   "Material: polipropileno de grado alimenticio libre de BPA",
+   "Funcionamiento no eléctrico, por gravedad",
+   "## Funcionamiento y etapas de filtrado",
+   "Purifica y alcaliniza el agua mediante un sistema de varias capas naturales:",
+   "Filtro de cerámica: cúpula superior con poros microscópicos de 0,2 micras que retiene sedimentos, bacterias, parásitos y residuos visibles",
+   "Cilindro multicapas: carbón activado para eliminar cloro, olores y sabores, además de zeolita, arena de sílice y resinas que retienen metales pesados y equilibran el pH",
+   "Piedras minerales: disco inferior que aporta minerales como potasio, calcio y magnesio",
+   "Llave magnética: grifo dispensador con imanes"
+  ],
+  "img": [
+   "assets/img/products/estudio/filtro-biowater-14l.webp"
+  ],
+  "k": "filtro de agua, purificador de agua, filtro bioenergético, biowater, filtro 14 litros, filtro por gravedad, filtro cerámica, agua alcalina, filtro mineralizador, dispensador de agua",
+  "id": "2206458"
  }
 
 ];
