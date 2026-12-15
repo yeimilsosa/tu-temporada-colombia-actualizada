@@ -30,7 +30,7 @@ function busy() {
 }
 
 function build() {
-  const idx = PRODUCTS.findIndex((p) => p.n === POPUP.product);
+  const idx = PRODUCTS.findIndex((p) => (p.n0 || p.n) === (POPUP.product0 || POPUP.product));
   const p = PRODUCTS[idx];
   const name = p ? p.n : POPUP.product;
   const img = POPUP.image;

@@ -298,6 +298,13 @@ web de Linotype; queda solo como respaldo del sistema en la pila de fuentes.
 Escala contenida (13–20 px en interfaz, titular de bienvenida de 28 a 40 px), pesos 400/500/600,
 sin mayúsculas sostenidas ni interletrado abierto. Precios en cifras tabulares.
 
+## Cuentas de clientes e idioma (ES / EN)
+
+Registro, inicio de sesión, recuperación de contraseña, «Mi cuenta» (datos, celular, dirección,
+pedidos e historial) con Supabase Auth, y selector de idioma español / inglés. Cómo activarlo y
+cómo mantener las traducciones: [docs/CUENTAS.md](docs/CUENTAS.md). Base de datos:
+`supabase/schema.sql`. Código: `js/shop/account.js`, `js/core/i18n.js`, `js/i18n/`.
+
 ## Créditos y licencias
 
 - Texturas: NASA Blue Marble y nubes (dominio público); luces de [Solar System Scope](https://www.solarsystemscope.com/textures/)
@@ -305,3 +312,4 @@ sin mayúsculas sostenidas ni interletrado abierto. Precios en cifras tabulares.
 - Relieve, costas, fronteras y ciudades: Natural Earth (dominio público), vía `world-atlas` (ISC) y basemap-data.
 - Tipografías: Instrument Sans (OFL) y Newsreader (OFL).
 - three.js (MIT). GSAP y ScrollTrigger (licencia estándar sin costo de GSAP).
+- supabase-js (MIT) — `vendor/supabase.js`, licencia en `vendor/supabase.LICENSE.txt`.

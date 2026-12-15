@@ -9,6 +9,7 @@
  *                     por ejemplo en desarrollo local).
  */
 import { PRODUCTS, esc, formatCOP, small, productImages } from "./catalog.js";
+import { t } from "../core/i18n.js";
 import { icon } from "./ui.js";
 
 export const productSlug = (p) => String(p.id || "").toLowerCase();
@@ -46,14 +47,14 @@ function brief(p) {
 export function shareMessage(p, url) {
   const d = brief(p);
   return [
-    "¡Mira este producto de Tu Temporada Colombia!",
+    t("¡Mira este producto de Tu Temporada Colombia!"),
     "",
-    `Producto: ${p.n}`,
-    ...(p.p != null ? ["", `Precio: ${formatCOP(p.p)}`] : []),
+    t("Producto: {name}", { name: p.n }),
+    ...(p.p != null ? ["", t("Precio: {price}", { price: formatCOP(p.p) })] : []),
     ...(d ? ["", d] : []),
-    ...(url ? ["", "Descúbrelo aquí:", url] : []),
+    ...(url ? ["", t("Descúbrelo aquí:"), url] : []),
     "",
-    "¡Encuentra productos increíbles en Tu Temporada Colombia!",
+    t("¡Encuentra productos increíbles en Tu Temporada Colombia!"),
   ].join("\n");
 }
 

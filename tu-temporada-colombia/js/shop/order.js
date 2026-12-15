@@ -11,6 +11,8 @@
 import { PRODUCTS, esc, formatCOP, small, productImages, label, waLink } from "./catalog.js";
 import { state, setCartQty, setCartVariant, removeFromCart, clearCart, replaceCart } from "./store.js";
 import { icon } from "./ui.js";
+import { t } from "../core/i18n.js";
+import { customerDefaults, recordOrder } from "./account.js";
 
 const variantOf = (p, v) => (p.v && v >= 0 ? p.v[v] : null);
 const refOf = (p, v) => (variantOf(p, v) && variantOf(p, v).id) || p.id || "";
@@ -155,7 +157,9 @@ function renderOrderLines() {
 /** Abre el formulario. lines: [{i,v,q}]; fromCart: si viene del carrito (las cantidades se sincronizan). */
 export function openOrder(lines, fromCart = false) {
   ensureDialog();
-  order = { lines: lines.map((l) => ({ ...l })), fromCart };
+  order = { lines: lines.map((l) => ({ ...l })), fromCart, recorded: false };
+  // Con sesión iniciada: los campos vacíos se completan con los datos de «Mi cuenta».
+  for (const [k, v] of Object.entries(customerDefaults())) { const f = dlg.querySelector(`[name="${k}"]`); if (f && !f.value && v) f.value = v; }
   dlg.querySelector("[data-order-err]").hidden = true;
   dlg.querySelector("[data-order-done]").hidden = true;
   dlg.querySelector("#order-title").textContent = order.lines.length > 1 ? `Solicitar pedido · ${order.lines.length} productos` : "Solicitar pedido";
@@ -184,30 +188,30 @@ export function orderMessage(lines, c) {
       const p = PRODUCTS[l.i];
       const v = variantOf(p, l.v);
       return [
-        `- ${p.n}${v ? ` (${p.vl || "Opción"}: ${v.n})` : ""}`,
-        `- Código ID: ${refOf(p, l.v)}`,
-        `- Cantidad: ${l.q}`,
-        `- Precio unitario: ${formatCOP(p.p)}`,
-        `- Total: ${formatCOP(lineTotal(l))}`,
+        `- ${p.n}${v ? ` (${t(p.vl || "Opción")}: ${v.n})` : ""}`,
+        `- ${t("Código ID")}: ${refOf(p, l.v)}`,
+        `- ${t("Cantidad")}: ${l.q}`,
+        `- ${t("Precio unitario")}: ${formatCOP(p.p)}`,
+        `- ${t("Total")}: ${formatCOP(lineTotal(l))}`,
       ].join("\n");
     })
     .join("\n\n");
   return [
-    "Hola, Tu Temporada Colombia. Quiero realizar el siguiente pedido:",
+    t("Hola, Tu Temporada Colombia. Quiero realizar el siguiente pedido:"),
     "",
-    "PRODUCTOS:",
+    t("PRODUCTOS:"),
     prods,
-    ...(lines.length > 1 ? ["", `TOTAL DEL PEDIDO: ${formatCOP(orderTotal(lines))}`] : []),
+    ...(lines.length > 1 ? ["", `${t("TOTAL DEL PEDIDO")}: ${formatCOP(orderTotal(lines))}`] : []),
     "",
-    "DATOS DEL CLIENTE:",
-    `- Nombre: ${c.nombre}`,
-    `- Teléfono: ${c.telefono}`,
-    `- Ciudad: ${c.ciudad}`,
-    `- Dirección: ${c.direccion}`,
+    t("DATOS DEL CLIENTE:"),
+    `- ${t("Nombre")}: ${c.nombre}`,
+    `- ${t("Teléfono")}: ${c.telefono}`,
+    `- ${t("Ciudad")}: ${c.ciudad}`,
+    `- ${t("Dirección")}: ${c.direccion}`,
     "",
-    `Observaciones: ${c.obs || "Ninguna"}`,
+    `${t("Observaciones")}: ${c.obs || t("Ninguna")}`,
     "",
-    "Por favor, confirmen la disponibilidad y el proceso de entrega.",
+    t("Por favor, confirmen la disponibilidad y el proceso de entrega."),
   ].join("\n");
 }
 
@@ -240,6 +244,15 @@ function submitOrder(e) {
     <a class="btn btn--wa" href="${url}" target="_blank" rel="noopener">${icon("chat")}Abrir WhatsApp</a>
     ${order.fromCart ? `<button type="button" class="link-btn" data-cart-clear-after>Vaciar el carrito</button>` : ""}`;
   done.hidden = false;
+  // Con sesión iniciada, el pedido queda en «Mis pedidos» (una sola vez por formulario).
+  if (!order.recorded) {
+    order.recorded = true;
+    const resolved = order.lines.map((l) => { const p = PRODUCTS[l.i]; return { p, v: variantOf(p, l.v), q: l.q, ref: refOf(p, l.v) }; });
+    recordOrder(resolved, orderTotal(order.lines), c).then((ok) => {
+      if (!ok || done.hidden) return;
+      done.insertAdjacentHTML("beforeend", `<p class="order__saved">${t("Guardamos este pedido en tu cuenta.")} <a href="#cuenta/pedidos" data-order-close>${t("Ver mis pedidos")}</a></p>`);
+    });
+  }
   done.querySelector("[data-cart-clear-after]")?.addEventListener("click", () => { clearCart(); closeOrder(); });
 }
 

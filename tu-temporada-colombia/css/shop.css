@@ -1514,3 +1514,117 @@ body.has-order .wa-float, body.has-share .wa-float { display: none !important; }
 .pdp__hint { margin-top: 12px; font-size: var(--fs-sm); color: var(--text-2); }
 .pdp__size-check { margin-top: 12px; height: 46px; }
 .pdp__size-check[aria-disabled="true"] { opacity: 0.55; }
+
+/* ==========================================================================
+   2026-12: idioma (ES / EN) y cuentas de clientes (js/shop/account.js)
+   ========================================================================== */
+/* ---------- Selector de idioma ---------- */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; margin-right: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.lang-switch__btn { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: var(--text-2); transition: background-color 0.25s, color 0.25s; }
+.lang-switch__btn span { font-size: 0.95rem; line-height: 1; }
+.lang-switch__btn:hover { color: var(--text); }
+.lang-switch__btn[aria-pressed="true"] { background: var(--text); color: var(--surface); }
+.lang-switch--menu { align-self: flex-start; margin: 8px 0 0; }
+.lang-switch--menu .lang-switch__btn { height: 40px; padding: 0 16px; font-size: var(--fs-sm); letter-spacing: 0; }
+
+/* ---------- Cuenta en el encabezado ---------- */
+.nav__account { white-space: nowrap; }
+.nav__account .icon { width: 19px; height: 19px; }
+@media (max-width: 1180px) { .nav__account-text { display: none; } .nav__account { width: 40px; padding: 0; justify-content: center; } }
+@media (max-width: 760px) {
+  /* En el celular el encabezado queda igual: la cuenta y el idioma están arriba en el menú. */
+  .site-header .nav > .lang-switch, .nav__account { display: none; }
+}
+.mobile-menu__list--account a { font-size: var(--fs-base); padding: 12px 0; }
+.site-footer__list + h2 { margin-top: 24px; }
+
+/* ---------- Ingreso, registro y recuperación ---------- */
+.auth { max-width: 480px; margin: clamp(28px, 6vw, 64px) auto clamp(48px, 8vw, 96px); padding: clamp(24px, 4vw, 36px); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+.auth--loading { text-align: center; color: var(--muted); }
+.auth__head { margin-bottom: 22px; }
+.auth__title { margin-top: 8px; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+.auth__text { margin-top: 8px; color: var(--text-2); font-size: var(--fs-sm); line-height: 1.55; }
+.auth__form { display: grid; gap: 14px; }
+.auth__form.order__grid { gap: 14px 12px; }
+.auth__submit { height: 50px; margin-top: 4px; font-size: var(--fs-base); }
+.auth__submit:disabled { opacity: 0.6; cursor: progress; }
+.auth__link { color: var(--text); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.auth__forgot { justify-self: end; margin-top: -4px; font-size: var(--fs-sm); font-weight: 400; color: var(--text-2); }
+.auth__foot { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--text-2); text-align: center; }
+.auth__ok { padding: 10px 14px; border-radius: 12px; background: var(--sand-soft); color: var(--text); font-size: var(--fs-sm); line-height: 1.5; }
+.auth__mail { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 22px; border-radius: 16px; background: var(--sand-soft); }
+.auth__mail .icon { width: 28px; height: 28px; }
+.auth__mail p { color: var(--text-2); font-size: var(--fs-sm); line-height: 1.55; }
+.auth__email { font-weight: 600; color: var(--text) !important; word-break: break-all; }
+.ofield__err { color: #b3261e; font-size: var(--fs-xs); line-height: 1.4; }
+:root[data-theme="dark"] .ofield__err, :root[data-theme="dark"] .order__err { color: #f2b8b5; }
+.ofield__hint { color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
+.ofield input[readonly] { background: var(--bg); color: var(--text-2); }
+.ofield input:focus-visible { outline: none; border-color: var(--text); }
+.pw { position: relative; display: block; }
+.pw input { padding-right: 84px; }
+.pw__toggle { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); height: 34px; padding: 0 12px; border-radius: 9px; font-size: var(--fs-xs); font-weight: 600; color: var(--text-2); }
+.pw__toggle:hover { background: var(--hover); color: var(--text); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-sm); color: var(--text-2); line-height: 1.5; cursor: pointer; }
+.check input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--text); }
+.check a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.check:has(input[aria-invalid="true"]) { color: #b3261e; }
+.order__saved { margin-top: 10px; font-size: var(--fs-sm); color: var(--text-2); }
+.order__saved a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Mi cuenta ---------- */
+.account__email { margin-top: 6px; color: var(--muted); font-size: var(--fs-sm); }
+.account { display: grid; gap: 24px; align-items: start; padding-bottom: clamp(48px, 8vw, 96px); }
+.account__tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); }
+.account__tabs::-webkit-scrollbar { display: none; }
+.account__tab { flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: var(--fs-sm); color: var(--text-2); white-space: nowrap; transition: border-color 0.25s, color 0.25s; }
+.account__tab:hover { color: var(--text); border-color: var(--line-strong); }
+.account__tab[aria-current="page"] { background: var(--text); border-color: var(--text); color: var(--surface); }
+.account__signout { color: var(--text-2); }
+.account__body { min-width: 0; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+.account__form { display: grid; gap: 14px; }
+.account__form--narrow { max-width: 460px; }
+.account__h { font-size: var(--fs-lg); font-weight: 500; letter-spacing: -0.02em; }
+.account__h:not(:first-child) { margin-top: 18px; }
+.account__body > .account__h { margin-bottom: 16px; }
+.account__actions .btn { width: auto; min-width: 220px; }
+@media (min-width: 900px) {
+  .account { grid-template-columns: 240px minmax(0, 1fr); }
+  .account__tabs { flex-direction: column; margin: 0; padding: 0; position: sticky; top: calc(var(--header-h) + 20px); }
+  .account__tab { border: 0; background: none; border-radius: 12px; height: 44px; }
+  .account__tab:hover { background: var(--hover); }
+  .account__signout { margin-top: 10px; border-top: 1px solid var(--line) !important; border-radius: 0 !important; }
+}
+@media (max-width: 560px) { .account__actions .btn { width: 100%; } }
+.empty--left { text-align: left; padding: 8px 0; }
+.empty--left .btn { margin-top: 18px; }
+
+/* Pedidos */
+.ocards { display: grid; gap: 14px; }
+.ocard { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.ocard__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 18px; background: var(--bg); }
+.ocard__title { font-size: var(--fs-base); font-weight: 600; }
+.ocard__date { margin-top: 2px; font-size: var(--fs-xs); color: var(--muted); }
+.ocard__status { flex: none; padding: 5px 11px; border-radius: 999px; background: var(--sand-soft); color: var(--earth); font-size: 0.75rem; font-weight: 600; }
+.ocard__status--entregado { background: var(--text); color: var(--surface); }
+.ocard__status--cancelado { background: var(--hover); color: var(--muted); }
+.ocard__items { display: grid; }
+.ocard__items li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 18px; border-top: 1px solid var(--line); }
+.ocard__items img, .ocard__ph { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--sand); }
+.ocard__name { display: grid; gap: 2px; font-size: var(--fs-sm); line-height: 1.35; }
+.ocard__name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ocard__name small { color: var(--muted); font-size: 0.75rem; }
+.ocard__items b { font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.ocard__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--text-2); }
+.ocard__foot b { margin-left: 6px; color: var(--text); font-size: var(--fs-base); }
+.ocard__foot .btn { height: 40px; }
+
+/* ---------- Términos y privacidad ---------- */
+.legal { max-width: 760px; padding-bottom: clamp(48px, 8vw, 96px); }
+.legal__date { margin-top: 8px; color: var(--muted); font-size: var(--fs-sm); }
+.legal section { padding: 18px 0; border-top: 1px solid var(--line); }
+.legal h2 { font-size: var(--fs-md); font-weight: 600; }
+.legal p { margin-top: 6px; color: var(--text-2); line-height: 1.65; }
+.legal__more { margin-top: 18px; font-size: var(--fs-sm); }
+.legal__more a { text-decoration: underline; text-underline-offset: 3px; }
+.lang-switch--top { margin: 0 0 6px; }

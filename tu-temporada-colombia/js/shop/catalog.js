@@ -6,10 +6,14 @@
 import { applyStudio } from "../data/photos.js";
 import { PRODUCTS, CATEGORIES, WHATSAPP } from "../data/catalog.js";
 import { asset } from "../core/env.js";
+import { t, locale } from "../core/i18n.js";
+import { applyCatalogLanguage } from "../i18n/applyCatalog.js";
 import { TENDENCIAS, MENU, PROXIMAMENTE, SUBCATEGORIAS, NUEVOS } from "../data/tienda.js";
 
 // Portadas de estudio (fondo beige): se aplican una vez, antes de pintar nada.
 applyStudio(PRODUCTS);
+// Idioma: en inglés, nombres, características y categorías se reemplazan aquí (js/i18n/catalog-en.js).
+applyCatalogLanguage(PRODUCTS, CATEGORIES);
 
 export { PRODUCTS, CATEGORIES, WHATSAPP };
 
@@ -84,7 +88,7 @@ export function hasImage(p) {
 }
 
 const haystack = (p) =>
-  [p.n, p.id, label(p.c), p.k || "", ...(p.v || []).map((v) => v.n + " " + (v.id || ""))].join(" ").toLowerCase(); // k: palabras clave opcionales
+  [p.n, p.n0 || "", p.id, label(p.c), p.k || "", ...(p.v || []).map((v) => v.n + " " + (v.n0 || "") + " " + (v.id || ""))].join(" ").toLowerCase(); // k: palabras clave opcionales
 
 /** Filtra y ordena según el estado {q, cat, sub, min, max, sort}. */
 export function query({ q = "", cat = "", sub = "", min = "", max = "", sort = "" }) {
@@ -101,7 +105,7 @@ export function query({ q = "", cat = "", sub = "", min = "", max = "", sort = "
   );
   // Orden por precio (los productos sin precio quedan al final) o por nombre.
   if (sort === "a" || sort === "d") r.sort((a, b) => (a[0].p == null) - (b[0].p == null) || (a[0].p - b[0].p) * (sort === "d" ? -1 : 1));
-  else if (sort === "n") r.sort((a, b) => a[0].n.localeCompare(b[0].n, "es"));
+  else if (sort === "n") r.sort((a, b) => a[0].n.localeCompare(b[0].n, locale));
   else if (trend) r.sort((a, b) => trend.indexOf(a[1]) - trend.indexOf(b[1])); // el orden de TENDENCIAS.ids
   return r;
 }
@@ -113,7 +117,7 @@ export const plainOptions = (p) => !!(p.v && p.v.length && !p.v.some((v) => v.im
 export function sizeMessage(p, v) {
   const talla = v ? v.n : "";
   if (p.ms) return p.ms.replace(/\{talla\}/g, talla);
-  return `Hola, estoy interesado en: ${p.n}${p.id ? `, ID ${p.id}` : ""}. Quisiera consultar la disponibilidad de la talla ${talla}. ¿Me pueden brindar información para realizar mi compra?`;
+  return t("Hola, estoy interesado en: {name}. Quisiera consultar la disponibilidad de la talla {talla}. ¿Me pueden brindar información para realizar mi compra?", { name: `${p.n}${p.id ? `, ID ${p.id}` : ""}`, talla });
 }
 
 /**

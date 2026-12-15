@@ -18,6 +18,8 @@ import { initCards } from "./shop/cards.js";
 import { initShowcase, syncShowcases } from "./shop/showcase.js";
 import { attachPromo, detachPromo } from "./shop/promo.js";
 import { initPopup } from "./shop/popup.js";
+import { t, initLanguage } from "./core/i18n.js";
+import { initAccount, renderAccount, renderCallback, isAccountRoute, isAuthCallback } from "./shop/account.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -32,10 +34,11 @@ const smoothScroll = () => (prefersReducedMotion() ? "auto" : "smooth");
 
 let view = null;
 /* ---------- Cabecera ---------- */
+initLanguage();
 initTheme();
 initCards();
 initShowcase();
-const WA_GENERAL = waLink("Hola, quiero información de Tu Temporada Colombia.");
+const WA_GENERAL = waLink(t("Hola, quiero información de Tu Temporada Colombia."));
 $$("[data-wa]").forEach((a) => (a.href = WA_GENERAL));
 $("[data-year]").textContent = new Date().getFullYear();
 
@@ -146,6 +149,7 @@ function updateCart() {
 onChange(updateCart);
 initOrder({ onCartChange: updateCart });
 initShare({ toast });
+initAccount({ toast });
 
 /** Agrega al carrito y avisa; si el producto tiene opciones sin elegir, se eligen en el carrito. */
 function addAndTell(i, v, q) {
@@ -252,7 +256,10 @@ function revealBar() {
 
 /* ---------- Enrutador ---------- */
 function parse() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  const raw = location.hash.slice(1);
+  if (isAuthCallback(raw)) return { name: "callback" }; // enlace del correo (confirmar cuenta o recuperar contraseña)
+  const h = decodeURIComponent(raw);
+  if (isAccountRoute(h)) return { name: "account", h };
   if (h.startsWith("producto-")) return { name: "detail", i: +h.slice(9) };
   if (h.startsWith("ref-")) {
     // Enlace compartido: se busca el producto por su código y se deja la ruta normal de la ficha.
@@ -324,6 +331,12 @@ function route(opts = {}) {
       document.title = "Carrito · Tu Temporada Colombia";
       seo(null);
       app.innerHTML = cartView();
+    } else if (view === "account") {
+      seo(null);
+      renderAccount(app, r.h);
+    } else if (view === "callback") {
+      seo(null);
+      renderCallback(app);
     } else renderDetail(r.i);
     syncChrome();
     window.scrollTo(0, 0);
@@ -331,7 +344,7 @@ function route(opts = {}) {
     observe(app);
   }
   syncCatbar();
-  $$("[data-nav]").forEach((a) => ((a.dataset.nav === "favoritos" && view === "saved") || (a.dataset.nav === "carrito" && view === "cart") ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  $$("[data-nav]").forEach((a) => ((a.dataset.nav === "favoritos" && view === "saved") || (a.dataset.nav === "carrito" && view === "cart") || (a.dataset.nav === "cuenta" && view === "account" && r.h.startsWith("cuenta")) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
 }
 
 /* ---------- Marketplace ---------- */

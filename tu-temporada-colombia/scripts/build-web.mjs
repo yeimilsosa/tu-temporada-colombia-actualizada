@@ -19,6 +19,12 @@ await mkdir(join(out, "css"), { recursive: true });
 await build({
   entryPoints: [join(root, "js/main.js")], outfile: join(out, "js/app.js"),
   bundle: true, format: "iife", minify: true, target: "es2020", legalComments: "none",
+  // Cuentas (Supabase): las variables de entorno de Vercel SUPABASE_URL y SUPABASE_ANON_KEY, si existen,
+  // se escriben en el JS al compilar. Si no, se usan las de js/core/config.js.
+  define: {
+    __SUPABASE_URL__: JSON.stringify(process.env.SUPABASE_URL || ""),
+    __SUPABASE_ANON_KEY__: JSON.stringify(process.env.SUPABASE_ANON_KEY || ""),
+  },
 });
 // Contador de visitas (GoatCounter): el index.html lo carga como módulo aparte, así que hay que publicarlo.
 await cp(join(root, "js/visitor-counter.js"), join(out, "js/visitor-counter.js"));

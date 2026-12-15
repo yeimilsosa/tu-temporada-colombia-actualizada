@@ -4,6 +4,7 @@ import { DESCRIPCIONES, BENEFICIOS } from "../data/tienda.js";
 import { state, isSaved } from "./store.js";
 import { grid, icon, price, card } from "./ui.js";
 import { showcase, showcaseIndexes } from "./showcase.js";
+import { t } from "../core/i18n.js";
 
 export const SORTS = [
   ["", "Relevancia"],
@@ -13,7 +14,7 @@ export const SORTS = [
 ];
 
 /* ---------- Portada ---------- */
-const QUOTE_MSG = "Hola, Tu Temporada Colombia. Quiero cotizar un producto que no encontré en el catálogo: ";
+const QUOTE_MSG = t("Hola, Tu Temporada Colombia. Quiero cotizar un producto que no encontré en el catálogo: ");
 
 export function home() {
   const cats = activeCategories();
@@ -158,7 +159,7 @@ export function subChips(f) {
 /** Categoría nueva sin productos: mensaje para cotizar y lo que va a tener. */
 function soonPanel(cat) {
   const name = label(cat);
-  const msg = `Hola, Tu Temporada Colombia. Quiero cotizar un producto de ${name.toLowerCase()}: `;
+  const msg = t("Hola, Tu Temporada Colombia. Quiero cotizar un producto de {cat}: ", { cat: name.toLowerCase() });
   return `<section class="soon">
     <div class="soon__main">
       <h2 class="soon__title">Estamos armando esta sección</h2>
@@ -284,5 +285,5 @@ export function detail(i, d) {
 
 export function waMessage(p, v) {
   const ref = (v && v.id) || p.id;
-  return `Hola, me interesa: ${p.n}${v ? " - " + v.n : ""}${ref ? " (Ref. " + ref + ")" : ""}`;
+  return t("Hola, me interesa: {name}", { name: `${p.n}${v ? " - " + v.n : ""}${ref ? " (Ref. " + ref + ")" : ""}` });
 }
