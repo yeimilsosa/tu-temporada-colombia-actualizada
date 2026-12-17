@@ -1176,6 +1176,26 @@ export const PRODUCTS = [
   ],
   "k": "juego de herramientas, kit de herramientas, maletín de herramientas, raches, ratchet, matraca, copas, dados, llaves combinadas, puntas, 216 piezas, herramientas mecánicas, mecánica moto, mecánica carro",
   "id": "2158212"
+ },
+ {
+  "n": "Combo Maleta + Lonchera + Cartuchera",
+  "c": "TENDENCIAS",
+  "p": 130000,
+  "f": [
+   "Super combo escolar: Maleta + Lonchera + Cartuchera.",
+   "¡Todo lo que necesitan para comenzar sus clases con alegría y mucho estilo!",
+   "## Características del combo",
+   "Incluye maleta escolar, lonchera y cartuchera",
+   "Diferentes motivos y diseños para niños y niñas",
+   "Diseños infantiles inspirados en personajes y temáticas favoritas",
+   "Ideal para acompañar a los pequeños durante sus actividades escolares",
+   "Un práctico combo de tres piezas para el regreso a clases"
+  ],
+  "img": [
+   "assets/img/products/estudio/combo-escolar-593401-1.webp"
+  ],
+  "k": "combo escolar, combo maleta lonchera cartuchera, maleta escolar, lonchera, cartuchera, morral escolar, regreso a clases, útiles escolares, niños, niñas, colegio, tendencias de temporada",
+  "id": "593401"
  }
 
 ];

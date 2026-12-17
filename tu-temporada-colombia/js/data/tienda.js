@@ -13,7 +13,7 @@ export const TENDENCIAS = {
   resumen: "Carro antigravedad, set de arte de 208 piezas y dron con cámara 4K.",
   titulo: "Lo que más se regala esta Navidad",
   texto: "Juguetes y regalos que se piden mucho en diciembre. Pide con tiempo y te confirmamos la entrega antes de Navidad.",
-  ids: ["2289247", "398360", "809534"], // Carro Antigravedad, Set de Arte 208 Piezas, Dron Doble Cámara 4K
+  ids: ["2289247", "398360", "809534", "593401"], // Carro Antigravedad, Set de Arte 208 Piezas, Dron Doble Cámara 4K, Combo Maleta + Lonchera + Cartuchera
 };
 
 /** Orden de las categorías en el menú, la portada y el pie de página. */

@@ -14,7 +14,7 @@ applyStudio(PRODUCTS);
 export { PRODUCTS, CATEGORIES, WHATSAPP };
 
 export const LABEL = Object.fromEntries(CATEGORIES.map((c) => [c[0], c[1]]));
-export const label = (code) => LABEL[code] || code;
+export const label = (code) => LABEL[code] || (code === "TENDENCIAS" ? "Tendencias de temporada" : code); // TENDENCIAS es la vitrina, no una categoría de CATEGORIES
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

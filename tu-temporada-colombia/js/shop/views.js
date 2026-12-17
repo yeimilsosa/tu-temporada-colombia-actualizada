@@ -244,7 +244,7 @@ export function detail(i, d) {
     <div class="pdp">
       <div class="pdp__gallery" data-gallery></div>
       <div class="pdp__info">
-        <nav class="crumbs" aria-label="Ruta"><a href="#catalogo">Tienda</a><span aria-hidden="true">/</span><a href="#cat-${catIndex}">${esc(label(p.c))}</a></nav>
+        <nav class="crumbs" aria-label="Ruta"><a href="#catalogo">Tienda</a><span aria-hidden="true">/</span><a href="${p.c === TREND ? "#tendencias" : "#cat-" + catIndex}">${esc(label(p.c))}</a></nav>
         <h1>${esc(p.n)}</h1>
         ${ref ? `<p class="pdp__ref">Ref. <span data-ref>${esc(ref)}</span></p>` : ""}
         ${p.pr ? `<p class="pdp__pres">${esc(p.pr)}</p>` : ""}
