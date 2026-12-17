@@ -1196,6 +1196,39 @@ export const PRODUCTS = [
   ],
   "k": "combo escolar, combo maleta lonchera cartuchera, maleta escolar, lonchera, cartuchera, morral escolar, regreso a clases, útiles escolares, niños, niñas, colegio, tendencias de temporada",
   "id": "593401"
+ },
+ {
+  "n": "Rallador Molino Cortador de Verduras HYU-806",
+  "c": "HOGAR",
+  "p": 60000,
+  "f": [
+   "¡Prepara ensaladas, guisos y postres en minutos!",
+   "El Rallador Molino Cortador HYU-806 es el aliado perfecto para facilitar tus preparaciones en la cocina. Su práctico sistema manual de tambor permite rebanar y rallar verduras, frutas y quesos con solo girar la manivela, sin necesidad de electricidad y manteniendo tus dedos alejados de las cuchillas durante el uso correcto.",
+   "Incluye 3 tambores intercambiables para conseguir diferentes tipos de cortes y preparar tus recetas de manera rápida, cómoda y sencilla.",
+   "## Beneficios",
+   "Ralla y rebana en segundos girando la manivela",
+   "Incluye 3 tambores intercambiables para diferentes tipos de corte",
+   "Base con ventosa que proporciona estabilidad sobre el mesón",
+   "Funciona manualmente, sin electricidad",
+   "Ideal para zanahoria, repollo, pepino, papa, queso y frutas",
+   "Fácil de armar, desarmar y lavar",
+   "Práctico para el uso diario en el hogar",
+   "## Características del producto",
+   "Referencia: HYU-806",
+   "Tipo: rallador manual de tambor",
+   "Incluye 3 tambores de acero inoxidable",
+   "Tambor rebanador",
+   "Tambor de rallado fino",
+   "Tambor de rallado grueso",
+   "Base con ventosa antideslizante",
+   "Manivela manual",
+   "Color: verde con blanco"
+  ],
+  "img": [
+   "assets/img/products/estudio/rallador-molino-hyu-806-1.webp"
+  ],
+  "k": "rallador, rallador molino, molino cortador, cortador de verduras, rallador manual, rallador de tambor, rebanador, HYU-806, hyu806, ralla queso, ralla zanahoria, ensaladas, cocina, hogar",
+  "id": "2381859"
  }
 
 ];
