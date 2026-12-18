@@ -27,7 +27,7 @@ export const TEMPORADAS = [
     titulo: "Todo para el regreso a clases",
     texto: "Artículos para empezar la temporada escolar con estilo. Te confirmamos disponibilidad y entrega por WhatsApp.",
     corto: "Combo escolar y set de arte",
-    ids: ["593401", "398360"], // Combo Maleta + Lonchera + Cartuchera, Set de Arte 208 Piezas
+    ids: ["593401", "1621311", "398360"], // Combo Maleta + Lonchera + Cartuchera, Kit Maleta, Lonchera y Cartuchera, Set de Arte 208 Piezas
   },
 ];
 

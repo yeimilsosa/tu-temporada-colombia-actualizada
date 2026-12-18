@@ -134,7 +134,7 @@ export const PRODUCTS = [
  },
  {
   "n": "Kit Maleta, Lonchera y Cartuchera",
-  "c": "BOLSOS, MORRALES, MALETAS",
+  "c": "TENDENCIAS",
   "p": 185000,
   "f": [
    "Kit de 3 piezas",
