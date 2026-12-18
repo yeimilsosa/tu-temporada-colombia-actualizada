@@ -1363,6 +1363,30 @@ body.has-share { overflow: hidden; }
 .trend-card__btn { align-self: flex-start; }
 .trend-card__btn .icon { width: 16px; height: 16px; }
 
+/* ---------- Temporadas dentro de Tendencias (Navidad, Escolar...) ---------- */
+.seasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.season { --accent: var(--text); position: relative; display: flex; align-items: center; gap: 16px; padding: 12px 18px 12px 12px; border: 1px solid var(--line-strong); border-radius: clamp(12px, 1.2vw, 18px); background: var(--sand-soft); color: var(--text); overflow: hidden; transition: background-color 0.25s, border-color 0.25s, transform 0.4s var(--ease-out); }
+.season[data-season="navidad"] { --accent: #b4423b; }
+.season[data-season="escolar"] { --accent: #3d6a93; }
+.season::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--accent); }
+.season__media { flex: none; width: 96px; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--sand); }
+.season__media img { width: 100%; height: 100%; object-fit: cover; }
+.season__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.season__name { font-family: var(--brand); font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); line-height: 1.05; }
+.season__text { font-size: var(--fs-sm); line-height: 1.4; color: var(--text-2); }
+.season__count { font-variant-numeric: tabular-nums; opacity: 0.65; }
+.season__go { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); }
+.season__go .icon { width: 16px; height: 16px; }
+.season.is-active { background: var(--sand); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.season.is-active .season__go { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (hover: hover) { .season:hover { transform: translateY(-2px); background: var(--sand); } }
+.season:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .seasons { grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
+  .season { gap: 12px; padding: 10px 14px 10px 10px; }
+  .season__media { width: 72px; }
+}
+
 .perks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 28px; border-block: 1px solid var(--line); }
 .perk { display: flex; gap: 14px; align-items: flex-start; padding: 22px 20px 22px 0; }
 .perk__n { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--sand-soft); display: grid; place-items: center; font-size: var(--fs-xs); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -1487,6 +1511,7 @@ body.has-order .wa-float, body.has-share .wa-float { display: none !important; }
   .catbar__link, .catbar__link--extra { display: inline-flex; height: 34px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.8125rem; }
   .catbar__link::after { display: none; }
   .catbar__link--trend { background: var(--text); color: var(--surface); border-color: var(--text); }
+  .catbar__link--trend[aria-current="page"] { color: var(--surface); } /* activo: si no, el texto queda oscuro sobre fondo oscuro */
   .catbar__link[aria-current="page"] { border-color: var(--text); }
   .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
   .cat-tile__media { border-radius: 12px; }

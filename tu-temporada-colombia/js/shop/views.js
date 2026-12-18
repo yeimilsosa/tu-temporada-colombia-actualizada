@@ -1,5 +1,5 @@
 /** Vistas de la tienda (plantillas). La interacción se conecta en main.js y gallery.js. */
-import { PRODUCTS, CATEGORIES, all, esc, label, activeCategories, small, query, features, waLink, formatCOP, studioClass, categoryImage, productImages, trendIndexes, newIndexes, subcats, catIndex, TREND, TENDENCIAS, PROXIMAMENTE } from "./catalog.js";
+import { PRODUCTS, CATEGORIES, all, esc, label, activeCategories, small, query, features, waLink, formatCOP, studioClass, categoryImage, productImages, trendIndexes, newIndexes, subcats, catIndex, TREND, TENDENCIAS, TEMPORADAS, PROXIMAMENTE, byId } from "./catalog.js";
 import { DESCRIPCIONES, BENEFICIOS } from "../data/tienda.js";
 import { state, isSaved } from "./store.js";
 import { grid, icon, price, card } from "./ui.js";
@@ -135,8 +135,10 @@ export function market(f) {
 /** Encabezado del catálogo: ruta, título y descripción de la categoría (o de Tendencias). */
 export function marketHead(f) {
   const crumbs = (name) => `<nav class="crumbs" aria-label="Ruta"><a href="#" data-home>Inicio</a><span aria-hidden="true">/</span>${name ? `<a href="#catalogo">Tienda</a><span aria-hidden="true">/</span><span>${esc(name)}</span>` : `<span>Tienda</span>`}</nav>`;
-  if (f.cat === TREND)
-    return `${crumbs("Tendencias de temporada")}<p class="eyebrow">${esc(TENDENCIAS.etiqueta)}</p><h1 class="page-intro__title" id="h-market">${esc(TENDENCIAS.titulo)}</h1><p class="page-intro__text">${esc(TENDENCIAS.texto)}</p>`;
+  if (f.cat === TREND) {
+    const t = TEMPORADAS.find((x) => x.n === f.sub) || TENDENCIAS;
+    return `${crumbs("Tendencias de temporada")}<p class="eyebrow">${esc(TENDENCIAS.etiqueta)}${f.sub ? ` · ${esc(f.sub)}` : ""}</p><h1 class="page-intro__title" id="h-market">${esc(t.titulo)}</h1><p class="page-intro__text">${esc(t.texto)}</p>${seasons(f)}`;
+  }
   if (f.cat) {
     const name = label(f.cat);
     const d = DESCRIPCIONES[f.cat];
@@ -145,11 +147,27 @@ export function marketHead(f) {
   return `${crumbs("")}<h1 class="page-intro__title" id="h-market">Todos los productos</h1><p class="page-intro__text">${PRODUCTS.length} productos para cada momento, con envíos a toda Colombia.</p>`;
 }
 
-/** Chips de subcategoría de la categoría actual (vacío si no tiene). */
+/** Tarjetas para elegir temporada dentro de Tendencias (Navidad, Escolar...). Cada una es un enlace #tendencias/<slug>. */
+function seasons(f) {
+  const cards = TEMPORADAS.map((t) => {
+    const idx = t.ids.map((id) => byId(id)).filter((i) => i >= 0);
+    if (!idx.length) return "";
+    const img = productImages(PRODUCTS[idx[0]])[0];
+    const on = f.sub === t.n;
+    return `<a class="season${on ? " is-active" : ""}" href="#tendencias/${esc(t.slug)}"${on ? ' aria-current="page"' : ""} data-season="${esc(t.slug)}">
+      <span class="season__media">${img ? `<img src="${small(img)}" alt="" loading="lazy" decoding="async"${studioClass(img)}>` : ""}</span>
+      <span class="season__body"><span class="season__name">${esc(t.n)}</span><span class="season__text">${esc(t.corto || "")}</span><small class="season__count">${idx.length} ${idx.length === 1 ? "producto" : "productos"}</small></span>
+      <span class="season__go" aria-hidden="true">${icon("right")}</span>
+    </a>`;
+  }).join("");
+  return cards ? `<nav class="seasons" aria-label="Temporadas">${cards}</nav>` : "";
+}
+
+/** Chips de subcategoría de la categoría actual (vacío si no tiene). En Tendencias son las temporadas. */
 export function subChips(f) {
-  const list = f.cat && f.cat !== TREND ? subcats(f.cat) : [];
+  const list = f.cat ? subcats(f.cat) : [];
   if (!list.length) return "";
-  const total = PRODUCTS.filter((p) => p.c === f.cat).length;
+  const total = f.cat === TREND ? trendIndexes().length : PRODUCTS.filter((p) => p.c === f.cat).length;
   return [`<button type="button" class="sub" data-sub="" aria-pressed="${!f.sub}">Todas <small>${total}</small></button>`]
     .concat(list.map((s) => `<button type="button" class="sub" data-sub="${esc(s.n)}" aria-pressed="${f.sub === s.n}">${esc(s.n)} <small>${s.idx.length}</small></button>`))
     .join("");

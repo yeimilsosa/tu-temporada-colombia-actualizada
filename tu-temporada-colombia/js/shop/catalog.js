@@ -6,7 +6,7 @@
 import { applyStudio } from "../data/photos.js";
 import { PRODUCTS, CATEGORIES, WHATSAPP } from "../data/catalog.js";
 import { asset } from "../core/env.js";
-import { TENDENCIAS, MENU, PROXIMAMENTE, SUBCATEGORIAS, NUEVOS } from "../data/tienda.js";
+import { TENDENCIAS, TEMPORADAS, MENU, PROXIMAMENTE, SUBCATEGORIAS, NUEVOS } from "../data/tienda.js";
 
 // Portadas de estudio (fondo beige): se aplican una vez, antes de pintar nada.
 applyStudio(PRODUCTS);
@@ -49,7 +49,7 @@ export const byId = (id) => PRODUCTS.findIndex((p) => String(p.id) === String(id
 
 /** Tendencias de temporada: pseudocategoría (#tendencias) con los productos de TENDENCIAS.ids. */
 export const TREND = "TENDENCIAS";
-export { TENDENCIAS, PROXIMAMENTE };
+export { TENDENCIAS, TEMPORADAS, PROXIMAMENTE };
 export const trendIndexes = () => TENDENCIAS.ids.map(byId).filter((i) => i >= 0);
 
 /** Los últimos productos agregados: etiqueta «Nuevo» y sección «Recién llegados». */
@@ -58,7 +58,7 @@ export const newIndexes = () => PRODUCTS.map((_, i) => i).slice(-NUEVOS).reverse
 
 /** Subcategorías de una categoría, con las posiciones de sus productos. */
 export const subcats = (cat) =>
-  (SUBCATEGORIAS[cat] || []).map((s) => ({ n: s.n, idx: s.ids.map(byId).filter((i) => i >= 0) })).filter((s) => s.idx.length);
+  (cat === TREND ? TEMPORADAS.map((t) => ({ n: t.n, ids: t.ids })) : SUBCATEGORIAS[cat] || []).map((s) => ({ n: s.n, idx: s.ids.map(byId).filter((i) => i >= 0) })).filter((s) => s.idx.length);
 
 /** Foto que representa una categoría: la del producto más reciente que tiene. */
 export function categoryImage(code) {

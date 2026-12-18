@@ -6,14 +6,39 @@
  * - Los productos se nombran por su código ID (el campo "id" de cada producto).
  */
 
-/** Tendencias de temporada: una vitrina. Los productos siguen en su propia categoría. */
+/**
+ * Temporadas comerciales dentro de «Tendencias de temporada». Para sumar una temporada nueva
+ * (Día de la Madre, Amor y Amistad...) basta con agregar un bloque aquí con los ID de sus productos:
+ * aparece sola en la vitrina, en los filtros y en el enlace #tendencias/<slug>.
+ * Un producto puede estar en más de una temporada sin duplicarse en el catálogo.
+ */
+export const TEMPORADAS = [
+  {
+    n: "Navidad",
+    slug: "navidad",
+    titulo: "Lo que más se regala esta Navidad",
+    texto: "Juguetes y regalos que se piden mucho en diciembre. Pide con tiempo y te confirmamos la entrega antes de Navidad.",
+    corto: "Regalos y juguetes para diciembre",
+    ids: ["2289247", "398360", "809534"], // Carro Antigravedad, Set de Arte 208 Piezas, Dron Doble Cámara 4K
+  },
+  {
+    n: "Escolar",
+    slug: "escolar",
+    titulo: "Todo para el regreso a clases",
+    texto: "Artículos para empezar la temporada escolar con estilo. Te confirmamos disponibilidad y entrega por WhatsApp.",
+    corto: "Combo escolar y set de arte",
+    ids: ["593401", "398360"], // Combo Maleta + Lonchera + Cartuchera, Set de Arte 208 Piezas
+  },
+];
+
+/** Tendencias de temporada: una vitrina con todas las temporadas. Los productos siguen en su propia categoría. */
 export const TENDENCIAS = {
-  etiqueta: "Tendencias de temporada · Diciembre",
-  corto: "Regalos para esta Navidad",
-  resumen: "Carro antigravedad, set de arte de 208 piezas y dron con cámara 4K.",
-  titulo: "Lo que más se regala esta Navidad",
-  texto: "Juguetes y regalos que se piden mucho en diciembre. Pide con tiempo y te confirmamos la entrega antes de Navidad.",
-  ids: ["2289247", "398360", "809534", "593401"], // Carro Antigravedad, Set de Arte 208 Piezas, Dron Doble Cámara 4K, Combo Maleta + Lonchera + Cartuchera
+  etiqueta: "Tendencias de temporada",
+  corto: "Navidad y regreso a clases",
+  resumen: "Regalos para Navidad y artículos para la temporada escolar.",
+  titulo: "Lo que se pide esta temporada",
+  texto: "Elige tu temporada: regalos para Navidad o todo para el regreso a clases. Pide con tiempo y te confirmamos la entrega.",
+  ids: [...new Set(TEMPORADAS.flatMap((t) => t.ids))], // unión de las temporadas, sin repetir
 };
 
 /** Orden de las categorías en el menú, la portada y el pie de página. */

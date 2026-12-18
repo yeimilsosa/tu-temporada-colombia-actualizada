@@ -4,7 +4,7 @@
  * #producto-N detalle · #ref-<código> detalle por código (enlace para compartir) · #favoritos guardados
  * · #carrito carrito. #colecciones redirige al catálogo.
  */
-import { PRODUCTS, CATEGORIES, esc, waLink, activeCategories, seo, categoryImage, small, studioClass, TREND, TENDENCIAS, PROXIMAMENTE, trendIndexes, plainOptions, sizeMessage } from "./shop/catalog.js";
+import { PRODUCTS, CATEGORIES, esc, waLink, activeCategories, seo, categoryImage, small, studioClass, TREND, TENDENCIAS, TEMPORADAS, PROXIMAMENTE, trendIndexes, plainOptions, sizeMessage } from "./shop/catalog.js";
 import { GRUPOS, EN_BARRA } from "./data/tienda.js";
 import { state, toggleSaved, pushRecent, onChange, addToCart, cartCount } from "./shop/store.js";
 import { cartView, openOrder, initOrder, closeOrder } from "./shop/order.js";
@@ -262,7 +262,11 @@ function parse() {
     return { name: "detail", i };
   }
   if (h === "catalogo" || h === "colecciones") return { name: "market", cat: "", land: true };
-  if (h === "tendencias") return { name: "market", cat: TREND, land: true };
+  if (h === "tendencias") return { name: "market", cat: TREND, sub: "", land: true };
+  if (h.startsWith("tendencias/")) {
+    const t = TEMPORADAS.find((x) => x.slug === h.slice(11));
+    return { name: "market", cat: TREND, sub: t ? t.n : "", land: true }; // una temporada que no existe muestra todas
+  }
   if (h.startsWith("cat-")) {
     const code = (CATEGORIES[+h.slice(4)] || [""])[0];
     return { name: "market", cat: code === "NAVIDAD" ? TREND : code, land: true }; // la antigua «De temporada» es Tendencias
@@ -281,7 +285,7 @@ function route(opts = {}) {
 
   // Dentro del marketplace solo cambia la cuadrícula
   if (r.name === "market" && view === "market") {
-    if (r.cat !== state.filters.cat) state.filters.sub = "";
+    state.filters.sub = r.sub !== undefined ? r.sub : r.cat !== state.filters.cat ? "" : state.filters.sub;
     state.filters.cat = r.cat;
     updateMarket({ animate: true });
     if (r.land) revealBar();
@@ -304,7 +308,7 @@ function route(opts = {}) {
     if (prev) window.scrollTo(0, 0);
     observe(app);
   } else if (market) {
-    if (r.cat !== state.filters.cat) state.filters.sub = "";
+    state.filters.sub = r.sub !== undefined ? r.sub : r.cat !== state.filters.cat ? "" : state.filters.sub;
     state.filters.cat = r.cat;
     detachPromo();
     app.innerHTML = V.market(state.filters);
@@ -368,6 +372,10 @@ function onMarketClick(e) {
   const sub = e.target.closest("[data-sub]");
   if (sub) {
     state.filters.sub = sub.dataset.sub;
+    if (state.filters.cat === TREND) { // la temporada elegida queda en el enlace para poder compartirla
+      const t = TEMPORADAS.find((x) => x.n === state.filters.sub);
+      history.replaceState(null, "", t ? `#tendencias/${t.slug}` : "#tendencias");
+    }
     updateMarket({ animate: true, reveal: true });
     return;
   }
