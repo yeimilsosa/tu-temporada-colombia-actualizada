@@ -1250,6 +1250,24 @@ export const PRODUCTS = [
   ],
   "k": "masajeador, masajeador cuello, masajeador cervical, masajeador de cuello, masaje, cuello, hombros, espalda, relajación, recargable USB, regalo",
   "id": "2185502"
+ },
+ {
+  "n": "Sopladora Inalámbrica 21V",
+  "c": "HOGAR",
+  "p": 99900,
+  "f": [
+   "Sopladora inalámbrica de 21V, potente y fácil de usar para limpiar polvo, hojas y suciedad en casa, carro, taller, jardín o computador. Funciona con batería recargable de litio de 21V y 2000mAh, sin cables, para que la lleves a donde la necesites. Su diseño tipo pistola con mango ergonómico permite un agarre cómodo y firme. También sirve para secar el carro o la moto después de lavarlos.",
+   "## Contenido",
+   "1 sopladora",
+   "2 baterías de 21V 2000mAh",
+   "1 cargador",
+   "1 maletín rígido para guardarla y transportarla"
+  ],
+  "img": [
+   "assets/img/products/estudio/sopladora-inalambrica-21v-2241869-1.webp"
+  ],
+  "k": "sopladora, sopladora inalámbrica, soplador, sopladora 21V, soplador de hojas, aspiradora de aire, inalámbrica, batería 21V, carro, moto, jardín, taller, limpieza, hogar",
+  "id": "2241869"
  }
 
 ];
