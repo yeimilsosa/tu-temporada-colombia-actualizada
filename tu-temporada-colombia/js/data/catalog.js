@@ -1229,6 +1229,27 @@ export const PRODUCTS = [
   ],
   "k": "rallador, rallador molino, molino cortador, cortador de verduras, rallador manual, rallador de tambor, rebanador, HYU-806, hyu806, ralla queso, ralla zanahoria, ensaladas, cocina, hogar",
   "id": "2381859"
+ },
+ {
+  "n": "Masajeador Cuello Cervical",
+  "c": "TENDENCIAS",
+  "p": 80000,
+  "f": [
+   "Su diseño compacto y moderno permite usarlo fácilmente en casa, en la oficina o durante viajes. Cuenta con sistema recargable por USB y controles prácticos para ajustar su funcionamiento de manera sencilla. Los cabezales de masaje proporcionan una sensación agradable y confortable, ayudando a mejorar la relajación muscular y el bienestar diario. Su correa ajustable facilita una mejor adaptación al cuerpo para obtener un masaje más cómodo y efectivo.",
+   "## Beneficios",
+   "Ayuda a aliviar la fatiga muscular",
+   "Ideal para cuello, hombros y espalda",
+   "Diseño moderno y portátil",
+   "Recargable mediante USB",
+   "Fácil de transportar y almacenar",
+   "Uso práctico y cómodo",
+   "Excelente opción para la relajación diaria"
+  ],
+  "img": [
+   "assets/img/products/estudio/masajeador-cuello-cervical-2185502-1.webp"
+  ],
+  "k": "masajeador, masajeador cuello, masajeador cervical, masajeador de cuello, masaje, cuello, hombros, espalda, relajación, recargable USB, regalo",
+  "id": "2185502"
  }
 
 ];

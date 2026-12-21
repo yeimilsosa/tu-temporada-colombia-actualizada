@@ -23,6 +23,7 @@ export const STUDIO = {
   "Purificador de Agua": { main: "purificador-agua-grifo" },
   "Filtro De Agua Bioenergético Biowater 14 Litros": { main: "filtro-biowater-14l", extra: ["filtro-biowater-14l-hogar", "filtro-biowater-14l-capas"] },
   "Combo Maleta + Lonchera + Cartuchera": { main: "combo-escolar-593401-1", extra: ["combo-escolar-593401-2", "combo-escolar-593401-3", "combo-escolar-593401-4", "combo-escolar-593401-5", "combo-escolar-593401-6", "combo-escolar-593401-7", "combo-escolar-593401-8"] },
+  "Masajeador Cuello Cervical": { main: "masajeador-cuello-cervical-2185502-1", extra: ["masajeador-cuello-cervical-2185502-2"] },
   "Rallador Molino Cortador de Verduras HYU-806": { main: "rallador-molino-hyu-806-1", extra: ["rallador-molino-hyu-806-2"] },
   "Juego de Herramientas Mecánicas Raches 216 Pcs": { main: "juego-herramientas-raches-216-pcs" },
   "Dispensador de Agua XL 6,5 L": { main: "dispensador-agua-xl-6-5l", extra: ["dispensador-agua-xl-6-5l-estructura", "dispensador-agua-xl-6-5l-filtrado", "dispensador-agua-xl-6-5l-silencioso", "dispensador-agua-xl-6-5l-producto"] },

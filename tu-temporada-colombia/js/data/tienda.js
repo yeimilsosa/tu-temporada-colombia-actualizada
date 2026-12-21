@@ -19,7 +19,7 @@ export const TEMPORADAS = [
     titulo: "Lo que más se regala esta Navidad",
     texto: "Juguetes y regalos que se piden mucho en diciembre. Pide con tiempo y te confirmamos la entrega antes de Navidad.",
     corto: "Regalos y juguetes para diciembre",
-    ids: ["2289247", "398360", "809534"], // Carro Antigravedad, Set de Arte 208 Piezas, Dron Doble Cámara 4K
+    ids: ["2289247", "398360", "809534", "2185502"], // Carro Antigravedad, Set de Arte 208 Piezas, Dron Doble Cámara 4K, Masajeador Cuello Cervical
   },
   {
     n: "Escolar",
