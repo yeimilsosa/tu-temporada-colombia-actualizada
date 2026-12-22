@@ -473,18 +473,22 @@ export const PRODUCTS = [
  {
   "n": "Ventilador Portátil de Cuello",
   "c": "TECNOLOGIA",
-  "p": 60000,
+  "p": 65900,
   "f": [
+   "Ventilador Portátil de Cuello: comodidad y frescura donde quieras.",
+   "Disfruta de una sensación de frescura con un diseño moderno, ligero y práctico, ideal para acompañarte en tus actividades diarias.",
+   "## Características principales",
    "Diseño portátil tipo collar para llevar alrededor del cuello",
    "Uso manos libres: no requiere sostenerlo con las manos",
    "Distribuye el flujo de aire desde ambos lados",
-   "Velocidades ajustables",
-   "Batería recargable"
+   "Velocidades ajustables para adaptar el flujo de aire a tus preferencias",
+   "Batería recargable",
+   "Diseño práctico para utilizar durante diferentes actividades cotidianas"
   ],
   "img": [
-   "assets/img/products/ventilador-portatil-de-cuello-32d0e1e87f.webp"
+   "assets/img/products/estudio/ventilador-portatil-cuello-460880-1.webp"
   ],
-  "id": "291552"
+  "id": "460880"
  },
  {
   "n": "Set Reloj, Correa, Billetera, Gorra y Llavero",

@@ -91,7 +91,7 @@ export const STUDIO = {
   "Organizador de Baúl para Carro Plegable": { main: "organizador-de-baul-para-carro-plegable-collage", extra: ["organizador-de-baul-para-carro-plegable"] },
   "Vinagre de Manzana en Gomitas": { main: "vinagre-de-manzana-en-gomitas" },
   "Cargador Inalámbrico 3 en 1": { main: "cargador-inalambrico-3-en-1", all: true },
-  "Ventilador Portátil de Cuello": { main: "ventilador-portatil-de-cuello", extra: ["ventilador-portatil-de-cuello-caja"] },
+  "Ventilador Portátil de Cuello": { main: "ventilador-portatil-cuello-460880-1", extra: ["ventilador-portatil-cuello-460880-2", "ventilador-portatil-cuello-460880-3"] },
   "Scooter Eléctrico con Luces": {
     main: "scooter-electrica-con-luces-led-kidshop-rojo",
     v: {
