@@ -23,6 +23,7 @@ export const STUDIO = {
   "Purificador de Agua": { main: "purificador-agua-grifo" },
   "Filtro De Agua Bioenergético Biowater 14 Litros": { main: "filtro-biowater-14l", extra: ["filtro-biowater-14l-hogar", "filtro-biowater-14l-capas"] },
   "Combo Maleta + Lonchera + Cartuchera": { main: "combo-escolar-593401-1", extra: ["combo-escolar-593401-2", "combo-escolar-593401-3", "combo-escolar-593401-4", "combo-escolar-593401-5", "combo-escolar-593401-6", "combo-escolar-593401-7", "combo-escolar-593401-8"] },
+  "Molino para Café": { main: "molino-para-cafe-2372825-1", extra: ["molino-para-cafe-2372825-2", "molino-para-cafe-2372825-3", "molino-para-cafe-2372825-4"] },
   "Sopladora Inalámbrica 21V": { main: "sopladora-inalambrica-21v-2241869-1", extra: ["sopladora-inalambrica-21v-2241869-2"] },
   "Masajeador Cuello Cervical": { main: "masajeador-cuello-cervical-2185502-1", extra: ["masajeador-cuello-cervical-2185502-2"] },
   "Rallador Molino Cortador de Verduras HYU-806": { main: "rallador-molino-hyu-806-1", extra: ["rallador-molino-hyu-806-2"] },

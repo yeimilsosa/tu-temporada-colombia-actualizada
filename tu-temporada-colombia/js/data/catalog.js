@@ -1272,6 +1272,31 @@ export const PRODUCTS = [
   ],
   "k": "sopladora, sopladora inalámbrica, soplador, sopladora 21V, soplador de hojas, aspiradora de aire, inalámbrica, batería 21V, carro, moto, jardín, taller, limpieza, hogar",
   "id": "2241869"
+ },
+ {
+  "n": "Molino para Café",
+  "c": "HOGAR",
+  "p": 50000,
+  "f": [
+   "Molino eléctrico para moler ingredientes secos de forma práctica en casa. Su recipiente de acero inoxidable y su tapa superior transparente te dejan ver lo que estás moliendo, y se enciende con un botón pulsador de un solo toque. Ideal para preparar café recién molido, especias, semillas y frutos secos.",
+   "## Características del molino",
+   "Cuerpo y cuchillas de acero inoxidable",
+   "Tapa superior de plástico transparente",
+   "Botón pulsador de un solo toque",
+   "Diseño práctico para moler ingredientes secos",
+   "## Usos principales",
+   "Granos de café",
+   "Especias",
+   "Semillas",
+   "Frutos secos",
+   "## Despacho",
+   "Despacho a nivel nacional"
+  ],
+  "img": [
+   "assets/img/products/estudio/molino-para-cafe-2372825-1.webp"
+  ],
+  "k": "molino, molino de café, molino para café, molinillo, molinillo eléctrico, moledor, moledor de café, moler café, especias, semillas, frutos secos, acero inoxidable, cocina, hogar",
+  "id": "2372825"
  }
 
 ];
