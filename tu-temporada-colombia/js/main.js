@@ -264,7 +264,7 @@ function parse() {
   if (h === "catalogo" || h === "colecciones") return { name: "market", cat: "", land: true };
   if (h === "tendencias") return { name: "market", cat: TREND, sub: "", land: true };
   if (h.startsWith("tendencias/")) {
-    const t = TEMPORADAS.find((x) => x.slug === h.slice(11));
+    const t = TEMPORADAS.find((x) => x.slug === h.slice(11) || (x.alias || []).includes(h.slice(11)));
     return { name: "market", cat: TREND, sub: t ? t.n : "", land: true }; // una temporada que no existe muestra todas
   }
   if (h.startsWith("cat-")) {

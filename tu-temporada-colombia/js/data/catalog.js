@@ -1236,7 +1236,7 @@ export const PRODUCTS = [
  },
  {
   "n": "Masajeador Cuello Cervical",
-  "c": "TENDENCIAS",
+  "c": "SALUD",
   "p": 80000,
   "f": [
    "Su diseño compacto y moderno permite usarlo fácilmente en casa, en la oficina o durante viajes. Cuenta con sistema recargable por USB y controles prácticos para ajustar su funcionamiento de manera sencilla. Los cabezales de masaje proporcionan una sensación agradable y confortable, ayudando a mejorar la relajación muscular y el bienestar diario. Su correa ajustable facilita una mejor adaptación al cuerpo para obtener un masaje más cómodo y efectivo.",

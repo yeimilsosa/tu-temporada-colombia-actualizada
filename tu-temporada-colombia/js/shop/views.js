@@ -147,13 +147,13 @@ export function marketHead(f) {
   return `${crumbs("")}<h1 class="page-intro__title" id="h-market">Todos los productos</h1><p class="page-intro__text">${PRODUCTS.length} productos para cada momento, con envíos a toda Colombia.</p>`;
 }
 
-/** Tarjetas para elegir temporada dentro de Tendencias (Navidad, Escolar...). Cada una es un enlace #tendencias/<slug>. */
+/** Tarjetas para elegir temporada dentro de Tendencias (Regreso a Clases, Navidad...). Cada una es un enlace #tendencias/<slug>. */
 function seasons(f) {
   const cards = TEMPORADAS.map((t) => {
     const idx = t.ids.map((id) => byId(id)).filter((i) => i >= 0);
     if (!idx.length) return "";
     const img = productImages(PRODUCTS[idx[0]])[0];
-    const on = f.sub === t.n;
+    const on = f.sub === t.n || TEMPORADAS.length === 1; // con una sola temporada, es la que se está viendo
     return `<a class="season${on ? " is-active" : ""}" href="#tendencias/${esc(t.slug)}"${on ? ' aria-current="page"' : ""} data-season="${esc(t.slug)}">
       <span class="season__media">${img ? `<img src="${small(img)}" alt="" loading="lazy" decoding="async"${studioClass(img)}>` : ""}</span>
       <span class="season__body"><span class="season__name">${esc(t.n)}</span><span class="season__text">${esc(t.corto || "")}</span><small class="season__count">${idx.length} ${idx.length === 1 ? "producto" : "productos"}</small></span>
@@ -166,7 +166,7 @@ function seasons(f) {
 /** Chips de subcategoría de la categoría actual (vacío si no tiene). En Tendencias son las temporadas. */
 export function subChips(f) {
   const list = f.cat ? subcats(f.cat) : [];
-  if (!list.length) return "";
+  if (!list.length || (f.cat === TREND && list.length < 2)) return ""; // con una sola temporada no hay nada que filtrar
   const total = f.cat === TREND ? trendIndexes().length : PRODUCTS.filter((p) => p.c === f.cat).length;
   return [`<button type="button" class="sub" data-sub="" aria-pressed="${!f.sub}">Todas <small>${total}</small></button>`]
     .concat(list.map((s) => `<button type="button" class="sub" data-sub="${esc(s.n)}" aria-pressed="${f.sub === s.n}">${esc(s.n)} <small>${s.idx.length}</small></button>`))
