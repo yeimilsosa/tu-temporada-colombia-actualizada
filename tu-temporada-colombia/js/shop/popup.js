@@ -1,7 +1,8 @@
 /**
  * Ventana promocional (pop-up). Configuración: js/data/popup.js.
  *
- * - Aparece una sola vez por sesión, `delay` segundos después de entrar. Al cerrarla (X, clic
+ * - Aparece una sola vez por sesión, `delay` segundos después de que la página termina de cargar
+ *   (evento load), con una entrada suave. Al cerrarla (X, clic
  *   fuera, Escape) o al tocar WhatsApp no vuelve a salir en esa sesión (sessionStorage).
  * - Si en ese momento el visitante está escribiendo en la búsqueda, tiene abierto el menú o el
  *   visor de fotos, espera a que termine para no interrumpir.
@@ -94,7 +95,7 @@ function close() {
   document.removeEventListener("keydown", onKey);
   const done = () => el.remove();
   if (prefersReducedMotion()) done();
-  else setTimeout(done, 320);
+  else setTimeout(done, 700);
   if (lastFocus && lastFocus.isConnected && lastFocus !== document.body) lastFocus.focus({ preventScroll: true });
 }
 
@@ -111,7 +112,12 @@ function onKey(e) {
 export function initPopup() {
   if (!POPUP.enabled || seen()) return;
   if (new URLSearchParams(location.search).has("nopopup")) return;
-  const delay = (POPUP.delay || 5) * 1000;
+  const delay = (POPUP.delay || 8) * 1000;
+  if (document.readyState === "complete") start(delay);
+  else addEventListener("load", () => start(delay), { once: true });
+}
+
+function start(delay) {
   const t0 = performance.now();
   // La imagen se pide 1,5 s antes de mostrarse: no compite con la carga inicial de la tienda.
   setTimeout(() => {

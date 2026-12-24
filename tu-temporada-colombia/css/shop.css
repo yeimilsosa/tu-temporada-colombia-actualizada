@@ -762,7 +762,7 @@ html.popup-open { overflow: hidden; }
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   opacity: 0;
-  transition: opacity 0.35s var(--ease-out);
+  transition: opacity 0.7s var(--ease-out);
 }
 .popup__card {
   position: relative;
@@ -778,7 +778,7 @@ html.popup-open { overflow: hidden; }
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
   opacity: 0;
   transform: translateY(14px) scale(0.97);
-  transition: opacity 0.35s var(--ease-out), transform 0.5s var(--ease-out);
+  transition: opacity 0.7s var(--ease-out), transform 0.8s var(--ease-out);
   outline: none;
 }
 .popup.is-open { pointer-events: auto; }
@@ -884,22 +884,24 @@ html.popup-open { overflow: hidden; }
   .popup__body { justify-content: flex-start; gap: 8px; padding: 18px 20px 16px; }
   .popup__title { font-size: 1.5rem; }
   .popup__cta { min-height: 50px; margin-top: 6px; }
-  /* La X queda sobre la X dibujada en la esquina de la imagen */
+  /* Franja superior propia para la X: así no tapa el texto de la imagen (las promos traen su título arriba a la derecha) */
+  .popup__card { padding-top: 44px; }
   .popup__close {
-    top: 3px;
-    right: 3px;
+    top: 4px;
+    right: 6px;
     width: 36px;
     height: 36px;
     color: #111;
     background: #fff;
-    border-color: transparent;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    border-color: var(--line-strong);
   }
 }
 @media (max-width: 380px), (max-height: 640px) {
   .popup__eyebrow { display: none; }
   .popup__title { font-size: 1.3rem; }
   .popup__text { font-size: var(--fs-xs); }
+  .popup__card { padding-top: 40px; }
+  .popup__close { top: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .popup__card, .popup__backdrop { transition: none; }
