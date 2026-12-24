@@ -1297,6 +1297,37 @@ export const PRODUCTS = [
   ],
   "k": "molino, molino de café, molino para café, molinillo, molinillo eléctrico, moledor, moledor de café, moler café, especias, semillas, frutos secos, acero inoxidable, cocina, hogar",
   "id": "2372825"
+ },
+ {
+  "n": "Jabón Anticanas",
+  "c": "BELLEZA",
+  "p": 17000,
+  "f": [
+   "Jabón Anticanas – champú sólido para cabello y barba. Barra de limpieza capilar diseñada para complementar la rutina de cuidado personal de hombres y mujeres. Su uso regular está orientado a ayudar a oscurecer progresivamente la apariencia de las canas.",
+   "## Características y beneficios",
+   "Formato sólido tipo jabón: práctico y fácil de aplicar durante la ducha",
+   "Uso progresivo: ayuda a oscurecer gradualmente la apariencia de las canas",
+   "Para cabello y barba: diseñado para utilizarse en ambas zonas",
+   "Sin colorantes permanentes: no es un tinte convencional",
+   "Fácil de transportar: presentación compacta, ideal para viajes",
+   "No deja residuos visibles ni manchas, según las características anunciadas del producto",
+   "Aroma neutro y agradable",
+   "Apto para hombres y mujeres",
+   "Compatible con diferentes tipos y tonalidades de cabello",
+   "## Modo de uso",
+   "Se recomienda utilizarlo regularmente siguiendo las instrucciones del fabricante. Aplicar durante la rutina de lavado y enjuagar adecuadamente.",
+   "## Rendimiento aproximado",
+   "Hasta 50 aplicaciones por unidad, dependiendo de la frecuencia y cantidad utilizada",
+   "## Advertencias",
+   "Si presenta irritación, alergia o cualquier reacción desfavorable, suspenda su uso. Se recomienda realizar una prueba de sensibilidad antes de utilizarlo.",
+   "## Despacho",
+   "Despacho a nivel nacional"
+  ],
+  "img": [
+   "assets/img/products/estudio/jabon-anticanas-1821043-1.webp"
+  ],
+  "k": "jabón anticanas, jabon anticanas, anticanas, canas, champú sólido, shampoo sólido, jabón para el cabello, jabón para barba, barba, cabello, oscurecer canas, cuidado del cabello, cuidado personal, belleza",
+  "id": "1821043"
  }
 
 ];
