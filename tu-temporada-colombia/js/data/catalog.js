@@ -1293,7 +1293,7 @@ export const PRODUCTS = [
    "Despacho a nivel nacional"
   ],
   "img": [
-   "assets/img/products/estudio/molino-para-cafe-2372825-1.webp"
+   "assets/img/products/estudio/molino-para-cafe-2372825-portada.webp"
   ],
   "k": "molino, molino de café, molino para café, molinillo, molinillo eléctrico, moledor, moledor de café, moler café, especias, semillas, frutos secos, acero inoxidable, cocina, hogar",
   "id": "2372825"
